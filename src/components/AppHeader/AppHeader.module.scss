@@ -43,12 +43,12 @@
   overflow: hidden;
   font-size: 16px;
   font-weight: 600;
-  line-height: 22px;
-  padding: 8px;
+  line-height: normal;
+  padding: 10px;
   border-radius: 20px;
   background-color: var(--bg-color);
   color: var(--text-color);
-  border: 1px solid transparent;
+  border: 2px solid transparent;
   transition: background-color 0.5s ease, border 0.3s ease, color 0.4s ease;
 
   &::before {
@@ -72,8 +72,8 @@
       clip-path: circle(100% at 50% 50%);
     }
   }
-  & .active {
-    border: 1px solid var(--border-secondary-color);
+  &.active {
+    border: 2px solid var(--border-secondary-color);
     background-color: var(--bg-secondary-color);
   }
 }
