@@ -6,7 +6,7 @@
 		</filter>
 	</defs>
 
-	<rect x="25" y="25" width="50" height="50" rx="5" fill="#8B5CF6" />
+	<rect x="25" y="25" width="50" height="50" rx="5" fill="#4d88ff" />
 
 	<rect x="30" y="35" width="20" height="3" rx="1.5" fill="white" />
 	<rect x="30" y="42" width="15" height="3" rx="1.5" fill="white" opacity="0.8" />
