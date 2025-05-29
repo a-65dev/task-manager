@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
 import styles from './BoardPage.module.scss';
-import plusIcon from '/plus.svg';
 import {
   DndContext,
   DragOverlay,
@@ -14,6 +13,7 @@ import { arrayMove, SortableContext } from '@dnd-kit/sortable';
 import { createPortal } from 'react-dom';
 import { BoardColumn } from '../../components/BoardColumn';
 import type { Column, Id, Task } from '../../types/types';
+import { AddButton } from '../../ui/Buttons/AddButton';
 
 export default function BoardPage() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -80,6 +80,10 @@ export default function BoardPage() {
     setTasks([...tasks, newTask]);
   };
 
+  const removeTask = (id: Id) => {
+    setTasks(tasks.filter(task => task.id !== id));
+  };
+
   return (
     <div className={styles.boardWrapper} ref={containerRef}>
       <DndContext
@@ -94,6 +98,7 @@ export default function BoardPage() {
               column={col}
               removeColumn={() => removeColumn(col.id)}
               updateColumnTitle={updateColumnTitle}
+              removeTask={removeTask}
               createTask={createTask}
               tasks={tasks.filter(task => task.columnId === col.id)}
             ></BoardColumn>
@@ -104,6 +109,7 @@ export default function BoardPage() {
           <DragOverlay>
             {activeColumn && (
               <BoardColumn
+                removeTask={removeTask}
                 column={activeColumn}
                 removeColumn={() => removeColumn(activeColumn.id)}
                 updateColumnTitle={updateColumnTitle}
@@ -116,10 +122,9 @@ export default function BoardPage() {
         )}
       </DndContext>
 
-      <button onClick={createNewColumn} className={styles.addColumnButton}>
-        <img src={plusIcon} alt="plus icon" />
+      <AddButton appearence="big" onClick={createNewColumn}>
         Add Column
-      </button>
+      </AddButton>
     </div>
   );
 }

@@ -7,30 +7,3 @@
   gap: 10px;
   overflow-x: auto;
 }
-
-.addColumnButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  font-size: 16px;
-  min-width: 150px;
-  flex-shrink: 0;
-  background-color: var(--bg-color);
-  color: var(--text-secondary);
-  height: 70px;
-  border: 2px dashed var(--border-color);
-  border-radius: 20px;
-  transition: border-color 0.5s ease;
-  &:hover {
-    border-color: var(--text-color);
-  }
-  &:active {
-    border-color: var(--accent-color);
-    color: var(--accent-color);
-    img {
-      filter: invert(41%) sepia(80%) saturate(913%) hue-rotate(197deg)
-        brightness(104%) contrast(101%);
-    }
-  }
-}

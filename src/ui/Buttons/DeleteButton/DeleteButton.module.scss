@@ -1,0 +1,9 @@
+.deleteBtn {
+  background: none;
+  border: none;
+  &:hover img {
+    transition: filter 0.1s ease;
+    filter: invert(99%) sepia(37%) saturate(3%) hue-rotate(164deg)
+      brightness(103%) contrast(100%);
+  }
+}

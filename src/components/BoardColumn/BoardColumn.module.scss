@@ -65,28 +65,3 @@
   gap: 10px;
   margin: 10px 8px;
 }
-
-.addTaskButton {
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  font-size: 16px;
-  min-width: 150px;
-  flex-shrink: 0;
-  background-color: var(--bg-secondary-color);
-  color: var(--text-secondary);
-  align-self: stretch;
-  border: 2px dashed var(--border-color);
-  border-radius: 20px;
-  transition: border-color 0.5s ease;
-  margin: 8px;
-  margin-top: auto;
-  &:hover {
-    border-color: var(--text-secondary-color);
-  }
-  &:active {
-    border-color: var(--accent-color);
-  }
-}

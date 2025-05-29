@@ -3,10 +3,10 @@ import type { BoardColumnProps } from '.';
 import styles from './BoardColumn.module.scss';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import plusIcon from '/plus.svg';
-import trashIcon from '/delete.svg';
 import cn from 'classnames';
 import { BoardTask } from '../BoardTask';
+import { AddButton } from '../../ui/Buttons/AddButton';
+import { DeleteButton } from '../../ui/Buttons/DeleteButton';
 
 export const BoardColumn: FC<BoardColumnProps> = ({
   column,
@@ -14,6 +14,7 @@ export const BoardColumn: FC<BoardColumnProps> = ({
   updateColumnTitle,
   createTask,
   tasks,
+  removeTask,
 }: BoardColumnProps) => {
   const [editMode, setEditMode] = useState(false);
 
@@ -69,24 +70,21 @@ export const BoardColumn: FC<BoardColumnProps> = ({
               onChange={e => updateColumnTitle(column.id, e.target.value)}
             ></input>
           )}
-
-          <button className={styles.deleteBtn} onClick={removeColumn}>
-            <img src={trashIcon} alt="Delete column" />
-          </button>
+          <DeleteButton onClick={removeColumn}></DeleteButton>
         </div>
         <div className={styles.taskList}>
           {tasks?.map(task => (
-            <BoardTask title={task.title} key={task.id}></BoardTask>
+            <BoardTask
+              task={task}
+              removeTask={removeTask}
+              key={task.id}
+            ></BoardTask>
           ))}
         </div>
 
-        <button
-          className={styles.addTaskButton}
-          onClick={() => createTask(column.id)}
-        >
-          <img src={plusIcon} alt="plus icon" />
+        <AddButton onClick={() => createTask(column.id)} appearence={'small'}>
           Add task
-        </button>
+        </AddButton>
       </div>
     </div>
   );

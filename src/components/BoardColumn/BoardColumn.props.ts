@@ -5,5 +5,6 @@ export interface BoardColumnProps {
   removeColumn: () => void;
   updateColumnTitle: (id: Id, title: string) => void;
   createTask: (id: Id) => void;
+  removeTask: (id: Id) => void;
   tasks?: Task[];
 }
