@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type WheelEvent } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import styles from './BoardPage.module.scss';
 import plusIcon from '/plus.svg';
 import {
@@ -67,13 +67,6 @@ export default function BoardPage() {
     });
   };
 
-  const handleWheel = (e: WheelEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    if (containerRef.current) {
-      containerRef.current.scrollLeft += e.deltaY * 2;
-    }
-  };
-
   const updateColumnTitle = (id: Id, title: string) => {
     setColumns(columns.map(col => (col.id === id ? { ...col, title } : col)));
   };
@@ -88,11 +81,7 @@ export default function BoardPage() {
   };
 
   return (
-    <div
-      className={styles.boardWrapper}
-      onWheel={handleWheel}
-      ref={containerRef}
-    >
+    <div className={styles.boardWrapper} ref={containerRef}>
       <DndContext
         sensors={sensors}
         onDragStart={onDragStart}
