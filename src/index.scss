@@ -46,3 +46,13 @@ body {
 #root {
   width: 100%;
 }
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background-color: var(--accent-color);
+}
