@@ -1,5 +1,5 @@
 .appHeader {
-  height: 74px;
+  height: var(--header-height);
   padding: 8px;
   display: flex;
   align-items: center;

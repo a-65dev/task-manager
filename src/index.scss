@@ -15,6 +15,7 @@
   --done-color: #4caf50;
   --pending-color: #ff9800;
   --in-progress-color: #9c6ade;
+  --header-height: 80px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,15 +37,10 @@ body {
   font-family: 'Open Sans', sans-serif;
   margin: 0 auto;
   display: flex;
-  place-items: center;
   min-width: 320px;
   max-width: 1200px;
-  min-height: 100vh;
+  height: 100vh;
   background-color: var(--bg-color);
-}
-
-#root {
-  width: 100%;
 }
 
 ::-webkit-scrollbar {
