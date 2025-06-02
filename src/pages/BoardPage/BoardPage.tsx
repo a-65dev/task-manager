@@ -109,6 +109,7 @@ export default function BoardPage() {
           <DragOverlay>
             {activeColumn && (
               <BoardColumn
+                isOverlay
                 removeTask={removeTask}
                 column={activeColumn}
                 removeColumn={() => removeColumn(activeColumn.id)}

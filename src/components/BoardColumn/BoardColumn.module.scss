@@ -25,6 +25,7 @@
 }
 
 .columnHeader {
+  cursor: grab;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -33,8 +34,20 @@
   margin: 5px;
 }
 
+.disableDrag {
+  cursor: auto;
+}
+
+.overlay {
+  cursor: grabbing;
+}
+
 .columnTitle {
   cursor: pointer;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .columnTitleInput {

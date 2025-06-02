@@ -15,6 +15,7 @@ export const BoardColumn: FC<BoardColumnProps> = ({
   createTask,
   tasks,
   removeTask,
+  isOverlay,
 }: BoardColumnProps) => {
   const [editMode, setEditMode] = useState(false);
 
@@ -48,14 +49,21 @@ export const BoardColumn: FC<BoardColumnProps> = ({
   return (
     <div className={styles.columnWrapper} ref={setNodeRef} style={style}>
       <div className={styles.column}>
-        <div className={styles.columnHeader} {...attributes} {...listeners}>
+        <div
+          className={cn(styles.columnHeader, {
+            [styles.overlay]: isOverlay,
+            [styles.disableDrag]: editMode,
+          })}
+          {...attributes}
+          {...listeners}
+        >
           {!editMode && (
-            <span
+            <div
               className={styles.columnTitle}
               onClick={() => setEditMode(true)}
             >
               {column.title}
-            </span>
+            </div>
           )}
           {editMode && (
             <input
