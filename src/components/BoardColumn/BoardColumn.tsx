@@ -1,7 +1,7 @@
-import { useState, type FC } from 'react';
+import { useMemo, useState, type FC } from 'react';
 import type { BoardColumnProps } from '.';
 import styles from './BoardColumn.module.scss';
-import { useSortable } from '@dnd-kit/sortable';
+import { SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import cn from 'classnames';
 import { BoardTask } from '../BoardTask';
@@ -13,9 +13,9 @@ export const BoardColumn: FC<BoardColumnProps> = ({
   removeColumn,
   updateColumnTitle,
   createTask,
-  tasks,
-  removeTask,
+  tasks = [],
   isOverlay,
+  removeTask,
 }: BoardColumnProps) => {
   const [editMode, setEditMode] = useState(false);
 
@@ -35,7 +35,11 @@ export const BoardColumn: FC<BoardColumnProps> = ({
     disabled: editMode,
   });
 
-  const style = { transition, transform: CSS.Transform.toString(transform) };
+  const style = { transition, transform: CSS.Translate.toString(transform) };
+
+  const tasksIds = useMemo(() => {
+    return tasks?.map(task => task.id);
+  }, [tasks]);
 
   if (isDragging)
     return (
@@ -80,14 +84,17 @@ export const BoardColumn: FC<BoardColumnProps> = ({
           )}
           <DeleteButton onClick={removeColumn}></DeleteButton>
         </div>
-        <div className={styles.taskList}>
-          {tasks?.map(task => (
-            <BoardTask
-              task={task}
-              removeTask={removeTask}
-              key={task.id}
-            ></BoardTask>
-          ))}
+
+        <div className={cn(styles.taskList)}>
+          <SortableContext items={tasksIds}>
+            {tasks?.map(task => (
+              <BoardTask
+                task={task}
+                removeTask={removeTask}
+                key={task.id}
+              ></BoardTask>
+            ))}
+          </SortableContext>
         </div>
 
         <AddButton onClick={() => createTask(column.id)} appearence={'small'}>

@@ -1,15 +1,28 @@
 .wrapper {
   width: 100%;
+  flex-shrink: 0;
+  height: 70px;
   display: flex;
   flex-direction: column;
   padding: 10px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
+  background-color: var(--bg-secondary-color);
+  color: var(--text-color);
+  &.dragged {
+    border: 1px solid var(--accent-color);
+    height: 70px;
+  }
 }
 
 .taskHeader {
   display: flex;
   align-items: center;
+  cursor: grab;
+}
+
+.overlay {
+  cursor: grabbing;
 }
 
 .headerBtns {

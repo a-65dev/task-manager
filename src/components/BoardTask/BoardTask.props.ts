@@ -5,4 +5,5 @@ export interface BoardTaskProps
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   task: Task;
   removeTask: (id: Id) => void;
+  isOverlay?: boolean;
 }

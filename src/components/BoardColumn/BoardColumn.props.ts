@@ -6,6 +6,6 @@ export interface BoardColumnProps {
   updateColumnTitle: (id: Id, title: string) => void;
   createTask: (id: Id) => void;
   removeTask: (id: Id) => void;
-  tasks?: Task[];
+  tasks: Task[];
   isOverlay?: boolean;
 }

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import styles from './BoardPage.module.scss';
 import {
   DndContext,
@@ -7,6 +7,7 @@ import {
   useSensor,
   useSensors,
   type DragEndEvent,
+  type DragOverEvent,
   type DragStartEvent,
 } from '@dnd-kit/core';
 import { arrayMove, SortableContext } from '@dnd-kit/sortable';
@@ -14,13 +15,14 @@ import { createPortal } from 'react-dom';
 import { BoardColumn } from '../../components/BoardColumn';
 import type { Column, Id, Task } from '../../types/types';
 import { AddButton } from '../../ui/Buttons/AddButton';
+import { BoardTask } from '../../components/BoardTask';
 
 export default function BoardPage() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [columns, setColumns] = useState<Column[]>([]);
   const columnsIds = useMemo(() => columns.map(col => col.id), [columns]);
   const [activeColumn, setAciveColumn] = useState<Column | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [activeTask, setActiveTask] = useState<Task | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -47,24 +49,64 @@ export default function BoardPage() {
       setAciveColumn(event.active.data.current.column);
       return;
     }
+
+    if (event.active.data.current?.type === 'Task') {
+      setActiveTask(event.active.data.current.task);
+      return;
+    }
   };
 
   const onDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
+    setAciveColumn(null);
+    setActiveTask(null);
     if (!over) return;
 
-    const activeColumnId = active.id;
-    const overColumnId = over.id;
-
-    if (activeColumnId === overColumnId) return;
-
     setColumns(columns => {
-      const activeColumnIdx = columns.findIndex(
-        col => col.id === activeColumnId,
-      );
-      const overColumnIdx = columns.findIndex(col => col.id === overColumnId);
+      const activeColumnIdx = columns.findIndex(col => col.id === active.id);
+      const overColumnIdx = columns.findIndex(col => col.id === over.id);
       return arrayMove(columns, activeColumnIdx, overColumnIdx);
     });
+  };
+
+  const switchTasks = (taskId: Id, task2Id: Id) => {
+    setTasks(tasks => {
+      const activeTaskIdx = tasks.findIndex(task => task.id === taskId);
+      const overTaskIdx = tasks.findIndex(col => col.id === task2Id);
+      tasks[activeTaskIdx].columnId = tasks[overTaskIdx].columnId;
+
+      return arrayMove(tasks, activeTaskIdx, overTaskIdx);
+    });
+  };
+
+  const switchTaskColumn = (taskId: Id, toColumn: Id) => {
+    setTasks(tasks => {
+      return tasks.map(task => {
+        if (task.id === taskId) {
+          return { ...task, columnId: toColumn };
+        }
+        return task;
+      });
+    });
+  };
+
+  const onDragOver = (event: DragOverEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+
+    const activeElem = active.data.current;
+    const overElem = over.data.current;
+
+    if (activeElem?.type === 'Task') {
+      const overColumnId = overElem?.task?.columnId ?? over.id;
+      // const activeTaskColumnId = activeElem?.task.columnId;
+
+      if (overElem?.type === 'Task') {
+        switchTasks(activeElem.task.id, overElem.task.id);
+      } else {
+        switchTaskColumn(activeElem.task.id, overColumnId);
+      }
+    }
   };
 
   const updateColumnTitle = (id: Id, title: string) => {
@@ -85,11 +127,12 @@ export default function BoardPage() {
   };
 
   return (
-    <div className={styles.boardWrapper} ref={containerRef}>
+    <div className={styles.boardWrapper}>
       <DndContext
         sensors={sensors}
         onDragStart={onDragStart}
         onDragEnd={onDragEnd}
+        onDragOver={onDragOver}
       >
         <SortableContext items={columnsIds}>
           {columns.map(col => (
@@ -117,6 +160,9 @@ export default function BoardPage() {
                 createTask={() => {}}
                 tasks={tasks.filter(task => task.columnId === activeColumn.id)}
               />
+            )}
+            {activeTask && (
+              <BoardTask isOverlay removeTask={removeTask} task={activeTask} />
             )}
           </DragOverlay>,
           document.body,
