@@ -28,17 +28,12 @@ export const BoardTask: FC<BoardTaskProps> = ({
 
   const style = { transition, transform: CSS.Translate.toString(transform) };
 
-  if (isDragging)
-    return (
-      <div
-        className={cn(styles.wrapper, styles.dragged)}
-        ref={setNodeRef}
-        style={style}
-      ></div>
-    );
-
   return (
-    <div className={styles.wrapper} ref={setNodeRef} style={style}>
+    <div
+      className={cn(styles.wrapper, { [styles.dragged]: isDragging })}
+      ref={setNodeRef}
+      style={style}
+    >
       <div
         className={cn(styles.taskHeader, { [styles.overlay]: isOverlay })}
         {...attributes}
