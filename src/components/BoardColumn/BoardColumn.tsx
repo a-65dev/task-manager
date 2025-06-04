@@ -16,6 +16,8 @@ export const BoardColumn: FC<BoardColumnProps> = ({
   tasks = [],
   isOverlay,
   removeTask,
+  taskListRef,
+  isDisabledScroll,
 }: BoardColumnProps) => {
   const [editMode, setEditMode] = useState(false);
 
@@ -85,7 +87,12 @@ export const BoardColumn: FC<BoardColumnProps> = ({
           <DeleteButton onClick={removeColumn}></DeleteButton>
         </div>
 
-        <div className={cn(styles.taskList)}>
+        <div
+          className={cn(styles.taskList, {
+            [styles.noScroll]: isDisabledScroll,
+          })}
+          ref={taskListRef}
+        >
           <SortableContext items={tasksIds}>
             {tasks?.map(task => (
               <BoardTask

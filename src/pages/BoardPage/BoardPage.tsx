@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import styles from './BoardPage.module.scss';
 import {
   DndContext,
@@ -17,12 +17,25 @@ import type { Column, Id, Task } from '../../types/types';
 import { AddButton } from '../../ui/Buttons/AddButton';
 import { BoardTask } from '../../components/BoardTask';
 
+interface ColumnRefs {
+  [columnId: Id]: HTMLDivElement;
+}
+
+const SCROLL_TOGGLE_DELAY = 400;
+
 export default function BoardPage() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [columns, setColumns] = useState<Column[]>([]);
   const columnsIds = useMemo(() => columns.map(col => col.id), [columns]);
   const [activeColumn, setAciveColumn] = useState<Column | null>(null);
   const [activeTask, setActiveTask] = useState<Task | null>(null);
+  const [disabledScrollColumn, setDisabledScrollColumn] = useState<Id | null>(
+    null,
+  );
+  const taskListRefs = useRef<ColumnRefs>({});
+  const timerRef = useRef<number | null>(null);
+
+  console.log('render');
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -60,6 +73,8 @@ export default function BoardPage() {
     const { active, over } = event;
     setAciveColumn(null);
     setActiveTask(null);
+    setDisabledScrollColumn(null);
+
     if (!over) return;
 
     setColumns(columns => {
@@ -90,6 +105,34 @@ export default function BoardPage() {
     });
   };
 
+  const isElemHasScroll = (el: HTMLDivElement): boolean => {
+    if (el) {
+      const { scrollHeight, clientHeight } = el;
+      return scrollHeight > clientHeight;
+    }
+    return false;
+  };
+
+  const disableColumnScroll = (colId: Id) => {
+    if (colId === disabledScrollColumn) return;
+    setDisabledScrollColumn(colId);
+
+    enableColumnScroll(SCROLL_TOGGLE_DELAY);
+  };
+
+  console.log(disabledScrollColumn);
+
+  const enableColumnScroll = (time: number) => {
+    //debounce
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+
+    timerRef.current = setTimeout(() => {
+      setDisabledScrollColumn(null);
+    }, time);
+  };
+
   const onDragOver = (event: DragOverEvent) => {
     const { active, over } = event;
     if (!over || active.id === over.id) return;
@@ -99,7 +142,13 @@ export default function BoardPage() {
 
     if (activeElem?.type === 'Task') {
       const overColumnId = overElem?.task?.columnId ?? over.id;
-      // const activeTaskColumnId = activeElem?.task.columnId;
+      const activeTaskColumnId = activeElem?.task.columnId as Id;
+
+      if (activeTaskColumnId !== overColumnId) {
+        if (!isElemHasScroll(taskListRefs.current[activeTaskColumnId])) {
+          disableColumnScroll(activeTaskColumnId);
+        }
+      }
 
       if (overElem?.type === 'Task') {
         switchTasks(activeElem.task.id, overElem.task.id);
@@ -144,6 +193,10 @@ export default function BoardPage() {
               removeTask={removeTask}
               createTask={createTask}
               tasks={tasks.filter(task => task.columnId === col.id)}
+              taskListRef={(el: HTMLDivElement) => {
+                taskListRefs.current[col.id] = el;
+              }}
+              isDisabledScroll={disabledScrollColumn === col.id}
             ></BoardColumn>
           ))}
         </SortableContext>

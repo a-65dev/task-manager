@@ -1,3 +1,4 @@
+import type { RefCallback } from 'react';
 import type { Column, Id, Task } from '../../types/types';
 
 export interface BoardColumnProps {
@@ -8,4 +9,6 @@ export interface BoardColumnProps {
   removeTask: (id: Id) => void;
   tasks: Task[];
   isOverlay?: boolean;
+  taskListRef?: RefCallback<HTMLDivElement>;
+  isDisabledScroll?: boolean;
 }
