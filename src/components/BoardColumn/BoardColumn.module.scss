@@ -7,6 +7,8 @@
   border: none;
   display: flex;
   flex-direction: column;
+  border-radius: 8px;
+  padding: 12px;
   &.dragged {
     border: 1px solid var(--accent-color);
   }
@@ -15,13 +17,12 @@
 .column {
   width: 100%;
   max-height: 100%;
-  border-radius: 8px;
-  padding: 8px;
   display: flex;
   flex-direction: column;
   background-color: var(--bg-secondary-color);
   color: var(--text-color);
   flex-shrink: 0;
+  gap: 8px;
 }
 
 .columnHeader {
@@ -29,9 +30,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 2px solid var(--border-color);
-  padding: 8px;
-  margin: 5px;
 }
 
 .disableDrag {
@@ -75,8 +73,8 @@
   align-items: start;
   overflow-y: auto;
   overflow-x: hidden;
-  gap: 10px;
-  margin: 10px 8px;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .noScroll {

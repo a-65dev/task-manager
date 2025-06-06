@@ -7,6 +7,7 @@ import cn from 'classnames';
 import { BoardTask } from '../BoardTask';
 import { AddButton } from '../../ui/Buttons/AddButton';
 import { DeleteButton } from '../../ui/Buttons/DeleteButton';
+import { Label } from '../../ui/Label';
 
 export const BoardColumn: FC<BoardColumnProps> = ({
   column,
@@ -64,12 +65,12 @@ export const BoardColumn: FC<BoardColumnProps> = ({
           {...listeners}
         >
           {!editMode && (
-            <div
+            <Label
               className={styles.columnTitle}
               onClick={() => setEditMode(true)}
-            >
-              {column.title}
-            </div>
+              text={column.title}
+              appearence={'lightGray'}
+            ></Label>
           )}
           {editMode && (
             <input
@@ -104,9 +105,11 @@ export const BoardColumn: FC<BoardColumnProps> = ({
           </SortableContext>
         </div>
 
-        <AddButton onClick={() => createTask(column.id)} appearence={'small'}>
-          Add task
-        </AddButton>
+        <AddButton
+          onClick={() => createTask(column.id)}
+          text="Add task"
+          appearence={'small'}
+        />
       </div>
     </div>
   );

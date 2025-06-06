@@ -1,10 +1,17 @@
-import { type FC } from 'react';
+import { useState, type FC } from 'react';
 import { type BoardTaskProps } from '.';
 import styles from './BoardTask.module.scss';
 import { DeleteButton } from '../../ui/Buttons';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import cn from 'classnames';
+import { HorizontalGroup } from '../../ui/HorizontalGroup';
+import { Label } from '../../ui/Label';
+import { Tag } from '../../ui/Tag';
+import { TaskHeader } from '../../ui/TaskHeader';
+import { TaskDescription } from '../../ui/TaskDescription';
+import { SubtaskList } from '../../ui/SubtaskList';
+import type { BgAccentColors } from '../../types/types';
 
 export const BoardTask: FC<BoardTaskProps> = ({
   task,
@@ -25,6 +32,21 @@ export const BoardTask: FC<BoardTaskProps> = ({
       task,
     },
   });
+  const [isHeaderHovered, setIsHeaderHovered] = useState(false);
+
+  const getColorByDate = (deadline: Date): BgAccentColors => {
+    const now = new Date();
+    const hoursDiff = Math.round(
+      (now.getTime() - deadline.getTime()) / 3600000,
+    );
+    if (hoursDiff < 0) {
+      return 'rose';
+    }
+    if (hoursDiff < 24) {
+      return 'lavender';
+    }
+    return 'green';
+  };
 
   const style = { transition, transform: CSS.Translate.toString(transform) };
 
@@ -38,12 +60,35 @@ export const BoardTask: FC<BoardTaskProps> = ({
         className={cn(styles.taskHeader, { [styles.overlay]: isOverlay })}
         {...attributes}
         {...listeners}
+        onMouseEnter={() => setIsHeaderHovered(true)}
+        onMouseLeave={() => setIsHeaderHovered(false)}
       >
-        <div>{task.title}</div>
+        <TaskHeader text={task.title} />
         <div className={styles.headerBtns}>
-          <DeleteButton onClick={() => removeTask(task.id)}></DeleteButton>
+          <DeleteButton
+            onClick={() => removeTask(task.id)}
+            isVisible={isHeaderHovered}
+          />
         </div>
       </div>
+
+      {task.description && <TaskDescription text={task.description} />}
+      {task.tags && (
+        <HorizontalGroup
+          itemList={task.tags.map(tag => (
+            <Tag text={tag.title} appearence={tag.color} key={tag.id} />
+          ))}
+        />
+      )}
+      {task.deadline && (
+        <Label
+          appearence={getColorByDate(task.deadline)}
+          text={`Due ${Intl.DateTimeFormat().format(task.deadline)}`}
+          style={{ alignSelf: 'start' }}
+        />
+      )}
+
+      {task.subTasks && <SubtaskList subTasks={task.subTasks} />}
     </div>
   );
 };

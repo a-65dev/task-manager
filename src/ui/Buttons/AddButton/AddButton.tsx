@@ -1,16 +1,16 @@
-import { type FC } from 'react';
+import { memo } from 'react';
 import type { AddButtonProps } from '.';
 import styles from './AddButton.module.scss';
 import { Button } from '../Button/Button';
 import plus from '/plus.svg';
 import cn from 'classnames';
 
-export const AddButton: FC<AddButtonProps> = ({
-  children,
+export const AddButton = memo(function AddButton({
+  text,
   className,
   appearence = 'small',
   ...props
-}) => {
+}: AddButtonProps) {
   return (
     <Button
       className={cn(styles.addButton, className, {
@@ -20,7 +20,7 @@ export const AddButton: FC<AddButtonProps> = ({
       {...props}
     >
       <img src={plus} alt="plus icon" />
-      {children}
+      {text}
     </Button>
   );
-};
+});

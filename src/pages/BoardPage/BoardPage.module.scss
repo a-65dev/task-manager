@@ -1,9 +1,11 @@
 .boardWrapper {
   min-height: 400px;
   height: calc(100vh - 180px);
-  padding: 20px 8px;
+  padding: 8px;
   display: flex;
   align-items: start;
-  gap: 10px;
+  gap: 24px;
   overflow-x: auto;
+  background-color: var(--bg-secondary-color);
+  border-radius: 12px;
 }

@@ -1,9 +1,17 @@
 .deleteBtn {
+  opacity: 0.65;
   background: none;
   border: none;
-  &:hover img {
-    transition: filter 0.1s ease;
-    filter: invert(99%) sepia(37%) saturate(3%) hue-rotate(164deg)
-      brightness(103%) contrast(100%);
+  overflow: hidden;
+  & img {
+    height: 20px;
   }
+  &:hover {
+    opacity: 1;
+  }
+  transition: opacity 0.1s ease;
+}
+
+.hidden {
+  opacity: 0;
 }
