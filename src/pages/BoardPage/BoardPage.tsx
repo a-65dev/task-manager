@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import styles from './BoardPage.module.scss';
 import {
   DndContext,
@@ -13,24 +13,51 @@ import {
 import { arrayMove, SortableContext } from '@dnd-kit/sortable';
 import { createPortal } from 'react-dom';
 import { BoardColumn } from '../../components/BoardColumn';
-import type { Column, Id, Task } from '../../types/types';
+import type { Column, Id, PersistentTask, Task } from '../../types/types';
 import { AddButton } from '../../ui/Buttons/AddButton';
 import { BoardTask } from '../../components/BoardTask';
 import throttle from 'lodash.throttle';
+import localStorageService from '../../services/localStorageService';
+import { StatusSelector } from '../../ui/StatusSelector';
 
 interface ColumnRefs {
   [columnId: Id]: HTMLDivElement;
 }
 
 export default function BoardPage() {
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [columns, setColumns] = useState<Column[]>([]);
+  const { loadState, saveState } = localStorageService;
+  const [tasks, setTasks] = useState<Task[]>(getTasksFromStorage() ?? []);
+  const [columns, setColumns] = useState<Column[]>(
+    loadState<Column[]>('columns') ?? [],
+  );
   const columnsIds = useMemo(() => columns.map(col => col.id), [columns]);
   const [activeColumn, setAciveColumn] = useState<Column | null>(null);
   const [activeTask, setActiveTask] = useState<Task | null>(null);
   const [disabledScrollColumns, setDisabledScrollColumns] = useState<Id[]>([]);
   const taskListRefs = useRef<ColumnRefs>({});
   const lastOverId = useRef<Id | null>(null);
+
+  useEffect(() => {
+    saveState<PersistentTask[]>(
+      tasks.map(task => ({ ...task, deadline: task.deadline?.toISOString() })),
+      'tasks',
+    );
+  }, [tasks]);
+
+  useEffect(() => {
+    saveState<Column[]>(columns, 'columns');
+  }, [columns]);
+
+  function getTasksFromStorage() {
+    const persistentTasks = loadState<PersistentTask[]>('tasks');
+    if (persistentTasks) {
+      return persistentTasks.map(task => ({
+        ...task,
+        deadline: task?.deadline ? new Date(task.deadline) : undefined,
+      }));
+    }
+    return undefined;
+  }
 
   console.log('render');
 
@@ -42,13 +69,13 @@ export default function BoardPage() {
     }),
   );
 
-  const createNewColumn = () => {
+  const createNewColumn = useCallback(() => {
     const newColumn: Column = {
       id: crypto.randomUUID(),
       title: `Column ${columns.length + 1}`,
     };
     setColumns([...columns, newColumn]);
-  };
+  }, [columns]);
 
   const removeColumn = (id: Id) => {
     setColumns(columns.filter(col => col.id !== id));
@@ -173,10 +200,22 @@ export default function BoardPage() {
   };
 
   const createTask = (columnId: Id) => {
-    const newTask = {
+    const newTask: Task = {
       id: crypto.randomUUID(),
       columnId,
       title: `Task ${tasks.length + 1}`,
+      deadline: new Date(),
+      description:
+        'Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem, autem reprehenderit',
+      tags: [
+        { title: 'now', id: crypto.randomUUID(), color: 'green' },
+        { title: 'do some', id: crypto.randomUUID(), color: 'lavender' },
+      ],
+      subTasks: [
+        { id: crypto.randomUUID(), isDone: true, title: 'Do first' },
+        { id: crypto.randomUUID(), isDone: false, title: 'Do second' },
+        { id: crypto.randomUUID(), isDone: false, title: 'Do last' },
+      ],
     };
     setTasks([...tasks, newTask]);
   };
@@ -211,6 +250,19 @@ export default function BoardPage() {
           ))}
         </SortableContext>
 
+        {/* <StatusSelector options={columns}></StatusSelector>
+        <input
+          type="date"
+          style={{
+            fontSize: '14px',
+            backgroundColor: 'var(--bg-color)',
+            color: 'var(--text-color)',
+            borderRadius: '4px',
+            border: 'none',
+            padding: '8px',
+          }}
+        /> */}
+
         {createPortal(
           <DragOverlay>
             {activeColumn && (
@@ -232,9 +284,7 @@ export default function BoardPage() {
         )}
       </DndContext>
 
-      <AddButton appearence="big" onClick={createNewColumn}>
-        Add Column
-      </AddButton>
+      <AddButton text="Add Column" appearence="big" onClick={createNewColumn} />
     </div>
   );
 }
