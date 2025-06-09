@@ -1,6 +1,6 @@
 import { useState, type FC } from 'react';
-import { type BoardTaskProps } from '.';
-import styles from './BoardTask.module.scss';
+import { type TaskCardProps } from '.';
+import styles from './TaskCard.module.scss';
 import { DeleteButton } from '../../ui/Buttons';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -13,7 +13,7 @@ import { TaskDescription } from '../../ui/TaskDescription';
 import { SubtaskList } from '../../ui/SubtaskList';
 import type { BgAccentColors } from '../../types/types';
 
-export const BoardTask: FC<BoardTaskProps> = ({
+export const TaskCard: FC<TaskCardProps> = ({
   task,
   removeTask,
   isOverlay,

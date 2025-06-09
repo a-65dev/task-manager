@@ -1,11 +1,12 @@
 import 'react-router-dom';
 import { createBrowserRouter, redirect } from 'react-router-dom';
 import App from './App';
+import { TaskManager } from './TaskManager';
 
 export const ROUTES = {
   HOME: '/',
-  BOARD: '/board',
-  TABLE: '/table',
+  BOARD: '/kanban',
+  LIST: '/taskList',
   TASK: '/tasks/:taskId',
 };
 
@@ -26,21 +27,23 @@ export const router = createBrowserRouter([
     element: <App />,
     children: [
       {
-        path: ROUTES.TABLE,
-        lazy: () => import('./pages/TablePage/TablePage'),
+        element: <TaskManager />,
+        children: [
+          {
+            path: ROUTES.LIST,
+            lazy: () => import('./features/TaskViewList/TaskViewList'),
+          },
+          {
+            path: ROUTES.BOARD,
+            lazy: () => import('./features/TaskViewKanban/TaskViewKanban'),
+          },
+          {
+            path: ROUTES.HOME,
+            loader: () => redirect(ROUTES.BOARD),
+          },
+        ],
       },
-      {
-        path: ROUTES.BOARD,
-        lazy: () => import('./pages/BoardPage/BoardPage'),
-      },
-      {
-        path: ROUTES.TASK,
-        lazy: () => import('./pages/TaskPage/TaskPage'),
-      },
-      {
-        path: ROUTES.HOME,
-        loader: () => redirect(ROUTES.BOARD),
-      },
+      { path: '*', lazy: () => import('./components/Error/Error') },
     ],
   },
 ]);

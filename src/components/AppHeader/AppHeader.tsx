@@ -6,7 +6,6 @@ import cn from 'classnames';
 
 export default function AppHeader() {
   const loacation = useLocation();
-  console.log(loacation);
 
   return (
     <header className={styles.appHeader}>
@@ -27,11 +26,11 @@ export default function AppHeader() {
               </button>
             </li>
           </Link>
-          <Link to={ROUTES.TABLE}>
+          <Link to={ROUTES.LIST}>
             <li className={styles.navItem}>
               <button
                 className={cn(styles.navButton, {
-                  [styles.active]: loacation.pathname === ROUTES.TABLE,
+                  [styles.active]: loacation.pathname === ROUTES.LIST,
                 })}
               >
                 Table view

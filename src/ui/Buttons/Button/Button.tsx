@@ -1,4 +1,3 @@
-// import { FC } from 'react';
 import { type ButtonProps } from './Button.props';
 import styles from './Button.module.scss';
 import cn from 'classnames';

@@ -1,7 +1,7 @@
 import type { RefCallback } from 'react';
 import type { Column, Id, Task } from '../../types/types';
 
-export interface BoardColumnProps {
+export interface KanbanColumnProps {
   column: Column;
   removeColumn: () => void;
   updateColumnTitle: (id: Id, title: string) => void;

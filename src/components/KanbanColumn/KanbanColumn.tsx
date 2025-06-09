@@ -1,15 +1,15 @@
 import { useMemo, useState, type FC } from 'react';
-import type { BoardColumnProps } from '.';
-import styles from './BoardColumn.module.scss';
+import type { KanbanColumnProps } from '.';
+import styles from './KanbanColumn.module.scss';
 import { SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import cn from 'classnames';
-import { BoardTask } from '../BoardTask';
+import { TaskCard } from '../TaskCard';
 import { AddButton } from '../../ui/Buttons/AddButton';
 import { DeleteButton } from '../../ui/Buttons/DeleteButton';
 import { Label } from '../../ui/Label';
 
-export const BoardColumn: FC<BoardColumnProps> = ({
+export const KanbanColumn: FC<KanbanColumnProps> = ({
   column,
   removeColumn,
   updateColumnTitle,
@@ -19,7 +19,7 @@ export const BoardColumn: FC<BoardColumnProps> = ({
   removeTask,
   taskListRef,
   isDisabledScroll,
-}: BoardColumnProps) => {
+}: KanbanColumnProps) => {
   const [editMode, setEditMode] = useState(false);
 
   const {
@@ -96,11 +96,11 @@ export const BoardColumn: FC<BoardColumnProps> = ({
         >
           <SortableContext items={tasksIds}>
             {tasks?.map(task => (
-              <BoardTask
+              <TaskCard
                 task={task}
                 removeTask={removeTask}
                 key={task.id}
-              ></BoardTask>
+              ></TaskCard>
             ))}
           </SortableContext>
         </div>
