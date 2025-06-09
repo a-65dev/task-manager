@@ -1,0 +1,195 @@
+/* LogoLoader.css */
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 1) Прямоугольник: 
+   - собирается 0–0.8s (0–16%), 
+   - держится до 3.5s (70%), 
+   - исчезает 3.5–4s (70–80%), 
+   - 4–5s (80–100%) — пауза */
+@keyframes rectAnim {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  16% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* 2.1) Полоса 1:
+   - рост 0.8–1.2s (16–24%),
+   - держится до 3.5s (70%),
+   - исчезает 3.5–4s (70–80%),
+   - пауза 80–100% */
+@keyframes bar1Anim {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  16% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  24% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 2.2) Полоса 2: рост 1.0–1.4s → 20–28% → держать 70% → исчезать 70–80% */
+@keyframes bar2Anim {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  20% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  28% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 2.3) Полоса 3: рост 1.2–1.6s → 24–32% → держать 70% → исчезать 70–80% */
+@keyframes bar3Anim {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  24% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  32% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 3) Галочка:
+   - рисуется 1.6–2.2s → 32–44%,
+   - держит до 3.5s (70%),
+   - исчезает 3.5–4s (70–80%),
+   - пауза 80–100% */
+@keyframes checkAnim {
+  0% {
+    stroke-dashoffset: 30;
+    opacity: 0;
+  }
+  32% {
+    stroke-dashoffset: 30;
+    opacity: 0;
+  }
+  44% {
+    stroke-dashoffset: 15;
+    opacity: 1;
+  }
+  55% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 4) Пульсация всего логотипа:
+   - активна 2.2–3.0s → 44–60%,
+   - 60–100% — пауза */
+@keyframes pulseWindow {
+  0%,
+  44%,
+  60%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(139, 92, 246, 0.3));
+  }
+  52% {
+    filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.6));
+  }
+}
+
+/* Применение анимаций (все по 5s бесконечно) */
+.logo-loader {
+  width: 100px;
+  height: 100px;
+  animation: pulseWindow 5s ease-in-out infinite;
+}
+
+.logo-rect {
+  animation: rectAnim 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.bar-1 {
+  transform-origin: left;
+  animation: bar1Anim 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.bar-2 {
+  transform-origin: left;
+  animation: bar2Anim 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.bar-3 {
+  transform-origin: left;
+  animation: bar3Anim 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.checkmark {
+  stroke-dasharray: 30;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: url(#glow);
+  animation: checkAnim 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
