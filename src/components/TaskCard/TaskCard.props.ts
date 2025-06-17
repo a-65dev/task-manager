@@ -1,9 +1,9 @@
 import { type DetailedHTMLProps, type HTMLAttributes } from 'react';
-import type { Id, Task } from '../../types/types';
+import type { Task, Id } from '../../types/state';
 
 export interface TaskCardProps
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   task: Task;
-  removeTask: (id: Id) => void;
+  deleteTask: (id: Id) => void;
   isOverlay?: boolean;
 }

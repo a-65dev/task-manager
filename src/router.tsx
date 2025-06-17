@@ -2,6 +2,7 @@ import 'react-router-dom';
 import { createBrowserRouter, redirect } from 'react-router-dom';
 import App from './App';
 import { TaskManager } from './TaskManager';
+import { Loader } from './components/Loader/Loader';
 
 export const ROUTES = {
   HOME: '/',
@@ -25,9 +26,13 @@ declare module 'react-router-dom' {
 export const router = createBrowserRouter([
   {
     element: <App />,
+    hydrateFallbackElement: <Loader />,
+
     children: [
       {
         element: <TaskManager />,
+        hydrateFallbackElement: <Loader />,
+
         children: [
           {
             path: ROUTES.LIST,

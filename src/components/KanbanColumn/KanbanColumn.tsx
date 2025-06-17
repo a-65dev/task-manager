@@ -1,22 +1,20 @@
-import { useMemo, useState, type FC } from 'react';
+import { useState, type FC } from 'react';
 import type { KanbanColumnProps } from '.';
 import styles from './KanbanColumn.module.scss';
 import { SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import cn from 'classnames';
-import { TaskCard } from '../TaskCard';
 import { AddButton } from '../../ui/Buttons/AddButton';
 import { DeleteButton } from '../../ui/Buttons/DeleteButton';
 import { Label } from '../../ui/Label';
 
 export const KanbanColumn: FC<KanbanColumnProps> = ({
   column,
-  removeColumn,
+  deleteColumn,
   updateColumnTitle,
-  createTask,
-  tasks = [],
+  addTask,
+  tasks,
   isOverlay,
-  removeTask,
   taskListRef,
   isDisabledScroll,
 }: KanbanColumnProps) => {
@@ -39,10 +37,6 @@ export const KanbanColumn: FC<KanbanColumnProps> = ({
   });
 
   const style = { transition, transform: CSS.Translate.toString(transform) };
-
-  const tasksIds = useMemo(() => {
-    return tasks?.map(task => task.id);
-  }, [tasks]);
 
   if (isDragging)
     return (
@@ -82,10 +76,10 @@ export const KanbanColumn: FC<KanbanColumnProps> = ({
                 if (e.key !== 'Enter') return;
                 setEditMode(false);
               }}
-              onChange={e => updateColumnTitle(column.id, e.target.value)}
+              onChange={e => updateColumnTitle(e.target.value)}
             ></input>
           )}
-          <DeleteButton onClick={removeColumn}></DeleteButton>
+          <DeleteButton onClick={deleteColumn}></DeleteButton>
         </div>
 
         <div
@@ -94,21 +88,13 @@ export const KanbanColumn: FC<KanbanColumnProps> = ({
           })}
           ref={taskListRef}
         >
-          <SortableContext items={tasksIds}>
-            {tasks?.map(task => (
-              <TaskCard
-                task={task}
-                removeTask={removeTask}
-                key={task.id}
-              ></TaskCard>
-            ))}
-          </SortableContext>
+          <SortableContext items={column.tasks}>{tasks}</SortableContext>
         </div>
 
         <AddButton
-          onClick={() => createTask(column.id)}
+          onClick={() => addTask({})}
           text="Add task"
-          appearence={'small'}
+          appearence="small"
         />
       </div>
     </div>

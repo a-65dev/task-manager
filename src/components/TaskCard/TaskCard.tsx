@@ -5,17 +5,17 @@ import { DeleteButton } from '../../ui/Buttons';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import cn from 'classnames';
-import { HorizontalGroup } from '../../ui/HorizontalGroup';
+// import { HorizontalGroup } from '../../ui/HorizontalGroup';
 import { Label } from '../../ui/Label';
-import { Tag } from '../../ui/Tag';
+// import { Tag } from '../../ui/Tag';
 import { TaskHeader } from '../../ui/TaskHeader';
 import { TaskDescription } from '../../ui/TaskDescription';
-import { SubtaskList } from '../../ui/SubtaskList';
+// import { SubtaskList } from '../../ui/SubtaskList';
 import type { BgAccentColors } from '../../types/types';
 
 export const TaskCard: FC<TaskCardProps> = ({
   task,
-  removeTask,
+  deleteTask,
   isOverlay,
 }) => {
   const {
@@ -66,20 +66,14 @@ export const TaskCard: FC<TaskCardProps> = ({
         <TaskHeader text={task.title} />
         <div className={styles.headerBtns}>
           <DeleteButton
-            onClick={() => removeTask(task.id)}
+            onClick={() => deleteTask(task.id)}
             isVisible={isHeaderHovered}
           />
         </div>
       </div>
 
       {task.description && <TaskDescription text={task.description} />}
-      {task.tags && (
-        <HorizontalGroup
-          itemList={task.tags.map(tag => (
-            <Tag text={tag.title} appearence={tag.color} key={tag.id} />
-          ))}
-        />
-      )}
+      {/* {task.subTasks && <SubtaskList subTasks={task.subTasks} />} */}
       {task.deadline && (
         <Label
           appearence={getColorByDate(task.deadline)}
@@ -87,8 +81,13 @@ export const TaskCard: FC<TaskCardProps> = ({
           style={{ alignSelf: 'start' }}
         />
       )}
-
-      {task.subTasks && <SubtaskList subTasks={task.subTasks} />}
+      {/* {task.tags && (
+        <HorizontalGroup
+          itemList={task.tags.map(tag => (
+            <Tag text={tag.title} appearence={tag.color} key={tag.id} />
+          ))}
+        />
+      )} */}
     </div>
   );
 };

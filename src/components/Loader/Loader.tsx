@@ -15,8 +15,8 @@ export const Loader = () => {
               dx="0"
               dy="0"
               stdDeviation="1"
-              flood-color="black"
-              flood-opacity="0.3"
+              floodColor="black"
+              floodOpacity="0.3"
             />
           </filter>
         </defs>
@@ -65,9 +65,9 @@ export const Loader = () => {
           className={styles.checkmark}
           d="M55 60 L65 70 L75 55"
           stroke="white"
-          stroke-width="4"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
           fill="none"
           filter="url(#glow)"
         />

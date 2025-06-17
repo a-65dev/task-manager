@@ -1,5 +1,4 @@
-// TaskManagerContext.ts
-import type { Column, Id, Task } from './types';
+import type { Task, Column, Id } from './state';
 
 export interface TaskManagerContext {
   tasks: Task[];
