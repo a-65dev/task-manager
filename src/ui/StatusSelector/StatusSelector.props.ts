@@ -1,5 +1,5 @@
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
-import type { Column } from '../../types/types';
+import type { Column } from '../../types/state';
 
 export interface StatusSelectorProps
   extends DetailedHTMLProps<

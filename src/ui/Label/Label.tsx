@@ -5,7 +5,6 @@ import cn from 'classnames';
 
 export const Label: FC<LabelProps> = memo(props => {
   const { text, appearence = 'lightGray', className, ...rest } = props;
-  console.log(appearence, styles[appearence]);
   return (
     <div
       className={cn(styles.wrapper, className, styles[appearence])}
