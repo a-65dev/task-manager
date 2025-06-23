@@ -13,7 +13,21 @@
   line-height: 19px;
 }
 
-.subTask {
+.itemWrapper {
+  width: 100%;
+  padding: 2px, 5px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  color: var(--text-color);
+}
+
+.itemActions {
+  display: flex;
+  margin-left: auto;
+}
+
+.item {
   display: flex;
   align-items: center;
   cursor: pointer;

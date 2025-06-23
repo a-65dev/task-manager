@@ -1,4 +1,5 @@
 import type { HorizontalGroupProps } from '.';
+import withVisibility from '../../hocs/withVisibility';
 import styles from './HorizontalGroup.module.scss';
 
 export const HorizontalGroup = (props: HorizontalGroupProps) => {
@@ -9,3 +10,5 @@ export const HorizontalGroup = (props: HorizontalGroupProps) => {
     </div>
   );
 };
+
+export const HorizontalGroupWithVisibility = withVisibility(HorizontalGroup);

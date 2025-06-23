@@ -1,0 +1,46 @@
+.colorPickerContainer {
+  position: relative;
+  display: flex;
+}
+
+.colorPreview {
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid #b4b4b4;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+
+.colorPreview:hover {
+  transform: scale(1.1);
+}
+
+.colorPalette {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  cursor: default;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  background: var(--bg-secondary-color);
+  border: 1px solid var(--bg-color);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.colorSwatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.colorSwatch:hover {
+  transform: scale(1.2);
+}

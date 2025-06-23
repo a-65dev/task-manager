@@ -1,7 +1,3 @@
-import type { DetailedHTMLProps, HTMLAttributes } from 'react';
+import type { InputHTMLAttributes } from 'react';
 
-export interface DateInputProps
-  extends DetailedHTMLProps<
-    HTMLAttributes<HTMLInputElement>,
-    HTMLInputElement
-  > {}
+export interface DateInputProps extends InputHTMLAttributes<HTMLInputElement> {}

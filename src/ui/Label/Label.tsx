@@ -2,15 +2,20 @@ import { memo, type FC } from 'react';
 import type { LabelProps } from '.';
 import styles from './Label.module.scss';
 import cn from 'classnames';
+import { COLOR_PALETTE } from '../../consts/colorPalette';
 
 export const Label: FC<LabelProps> = memo(props => {
-  const { text, appearence = 'lightGray', className, ...rest } = props;
+  const { text, appearance = 'lightGray', className, ...rest } = props;
+
   return (
     <div
-      className={cn(styles.wrapper, className, styles[appearence])}
+      className={cn(styles.wrapper, className)}
+      style={{ backgroundColor: COLOR_PALETTE[appearance] }}
       {...rest}
     >
-      {text}
+      <div className={styles.text} title={text}>
+        {text}
+      </div>
     </div>
   );
 });

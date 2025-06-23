@@ -1,8 +1,8 @@
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
-import type { BgAccentColors } from '../../types/types';
+import type { BgAccentColors } from '../../types/colors';
 
 export interface LabelProps
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   text: string;
-  appearence: BgAccentColors;
+  appearance: BgAccentColors;
 }

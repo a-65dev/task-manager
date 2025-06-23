@@ -2,7 +2,7 @@ import { type ReactNode } from 'react';
 import {
   TaskManagerDispatchContext,
   TaskManagerStateContext,
-} from './TaskManagerContext';
+} from './taskManagerContext';
 import { usePersistedReducer } from '../hooks/usePersistedReducer';
 
 interface TaskManagerProviderProps {

@@ -4,19 +4,17 @@ import styles from './DeleteButton.module.scss';
 import { Button } from '../Button/Button';
 import trashIcon from '/delete.svg';
 import cn from 'classnames';
+import withVisibility from '../../../hocs/withVisibility';
 
 export const DeleteButton: FC<DeleteButtonProps> = memo(
-  ({ text, className, isVisible = true, ...props }) => {
+  ({ text, className, ...props }) => {
     return (
-      <Button
-        className={cn(styles.deleteBtn, className, {
-          [styles.hidden]: !isVisible,
-        })}
-        {...props}
-      >
+      <Button className={cn(styles.deleteBtn, className)} {...props}>
         <img src={trashIcon} alt="delete icon" />
         {text}
       </Button>
     );
   },
 );
+
+export const DeleteButtonWithVisibilitiy = withVisibility(DeleteButton);

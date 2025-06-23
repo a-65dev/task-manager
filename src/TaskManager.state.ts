@@ -1,3 +1,4 @@
+import { INITIAL_DRAFTSTATE } from './hooks/usePersistedReducer';
 import type { TaskManagerActions } from './types/a.types';
 import type {
   Column,
@@ -13,17 +14,30 @@ export function taskManagerReducer(
 ) {
   switch (action.type) {
     case 'ADD_TASK': {
-      const { columnId } = action.payload;
+      const { columnId, task } = action.payload;
       const newTask: Task = {
         id: crypto.randomUUID(),
         columnId,
-        title: `Task ${Object.keys(state.tasks).length + 1}`,
-        deadline: new Date(),
-        description:
-          'Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem, autem reprehenderit',
-        tags: [],
-        subTasks: [],
+        title: task.title ?? `Task ${Object.keys(state.tasks).length + 1}`,
+        deadline: task.deadline,
+        description: task.description,
+        tags: [
+          ...(task.tags ?? []),
+          ...Object.keys(state.draftState.draftTags),
+        ],
+        subtasks: [
+          ...(task.subtasks ?? []),
+          ...Object.keys(state.draftState.draftSubtasks),
+        ],
       };
+
+      const draftSubtasksWithTaskId = Object.fromEntries(
+        Object.entries(state.draftState.draftSubtasks).map(([id, item]) => [
+          id,
+          { ...item, taskId: newTask.id },
+        ]),
+      );
+
       return {
         ...state,
         tasks: { ...state.tasks, [newTask.id]: newTask },
@@ -34,6 +48,9 @@ export function taskManagerReducer(
             tasks: [...state.columns[columnId].tasks, newTask.id],
           },
         },
+        tags: { ...state.tags, ...state.draftState.draftTags },
+        subtasks: { ...state.subtasks, ...draftSubtasksWithTaskId },
+        draftState: INITIAL_DRAFTSTATE,
       };
     }
     case 'ADD_COLUMN': {
@@ -41,6 +58,7 @@ export function taskManagerReducer(
         id: crypto.randomUUID(),
         title: `Column ${Object.keys(state.columns).length + 1}`,
         tasks: [],
+        color: 'lightGray',
       };
       return {
         ...state,
@@ -79,7 +97,7 @@ export function taskManagerReducer(
       const { taskId } = action.payload;
       const { [taskId]: deletingTask, ...remainingTasks } = state.tasks;
       const columnId = deletingTask.columnId;
-      const deletingSubtasks = deletingTask.subTasks;
+      const deletingSubtasks = deletingTask.subtasks;
       let remainingSubtasks: { [id: Id]: Subtask } | undefined;
 
       if (deletingSubtasks && deletingSubtasks?.length > 0) {
@@ -201,15 +219,128 @@ export function taskManagerReducer(
 
       return { ...state, columnOrder: newColumnOrder };
     }
-    case 'UPDATE_COLUMN_TITLE': {
-      const { title, columnId } = action.payload;
+    // case 'UPDATE_COLUMN_TITLE': {
+    //   const { title, columnId } = action.payload;
+    //   return {
+    //     ...state,
+    //     columns: {
+    //       ...state.columns,
+    //       [columnId]: {
+    //         ...state.columns[columnId],
+    //         title,
+    //       },
+    //     },
+    //   };
+    // }
+    case 'ADD_SUBTASK': {
+      const { isDone = false, taskId, title } = action.payload;
+      const newDraftSubtask = {
+        id: crypto.randomUUID(),
+        title,
+        isDone,
+      };
+
+      if (!taskId) {
+        return {
+          ...state,
+          draftState: {
+            ...state.draftState,
+            draftSubtasks: {
+              ...state.draftState.draftSubtasks,
+              [newDraftSubtask.id]: newDraftSubtask,
+            },
+          },
+        };
+      }
+
+      const newSubtask = { ...newDraftSubtask, taskId };
+      return {
+        ...state,
+        subtasks: { ...state.subtasks, [newSubtask.id]: newSubtask },
+        tasks: {
+          ...state.tasks,
+          [taskId]: {
+            ...state.tasks[taskId],
+            subtasks: [...state.tasks[taskId].subtasks, newSubtask.id],
+          },
+        },
+      };
+    }
+    case 'DELETE_SUBTASK': {
+      const { id } = action.payload;
+
+      if (id in state.draftState.draftSubtasks) {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const { [id]: _, ...rest } = state.draftState.draftSubtasks;
+        return {
+          ...state,
+          draftState: {
+            ...state.draftState,
+            draftSubtasks: rest,
+          },
+        };
+      }
+
+      const { [id]: subtask, ...rest } = state.subtasks;
+      const taskId = subtask.taskId;
+      return {
+        ...state,
+        subtasks: { ...rest },
+        tasks: {
+          ...state.tasks,
+          [taskId]: {
+            ...state.tasks[taskId],
+            subtasks: state.tasks[taskId].subtasks.filter(
+              itemId => itemId !== id,
+            ),
+          },
+        },
+      };
+    }
+    case 'UPDATE_SUBTASK': {
+      const { isDone, id, title } = action.payload;
+
+      if (id in state.draftState.draftSubtasks) {
+        return {
+          ...state,
+          draftState: {
+            ...state.draftState,
+            draftSubtasks: {
+              ...state.draftState.draftSubtasks,
+              [id]: {
+                id: id,
+                title: title ?? state.draftState.draftSubtasks[id].title,
+                isDone: isDone ?? state.draftState.draftSubtasks[id].isDone,
+              },
+            },
+          },
+        };
+      }
+
+      return {
+        ...state,
+        subtasks: {
+          ...state.subtasks,
+          [id]: {
+            ...state.subtasks[id],
+            title: title ?? state.subtasks[id].title,
+            isDone: isDone ?? state.subtasks[id].isDone,
+          },
+        },
+      };
+    }
+    case 'CLEAR_DRAFTSTATE':
+      return { ...state, draftState: INITIAL_DRAFTSTATE };
+    case 'UPDATE_COLUMN': {
+      const { id, title, color } = action.payload.column;
       return {
         ...state,
         columns: {
           ...state.columns,
-          [columnId]: {
-            ...state.columns[columnId],
-            title,
+          [id]: {
+            ...state.columns[id],
+            title: title ?? state.columns[id].title,
+            color: color ?? state.columns[id].color,
           },
         },
       };

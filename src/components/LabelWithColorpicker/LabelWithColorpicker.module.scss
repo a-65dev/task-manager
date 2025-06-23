@@ -1,0 +1,11 @@
+.wrapper {
+  max-width: 75%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.defaultCursor {
+  cursor: default;
+}

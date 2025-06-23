@@ -1,0 +1,16 @@
+.confirmBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(225, 228, 232, 0.9);
+  border: none;
+  flex-shrink: 0;
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 4px;
+  transition: background-color 0.1s ease;
+
+  &:hover {
+    background-color: var(--lightGreen);
+  }
+}

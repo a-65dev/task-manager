@@ -8,7 +8,11 @@ import type {
   DeleteColumnAction,
   SwitchColumnsAction,
   UpdateColumnAction,
-  UpdateColumnTitleAction,
+  // UpdateColumnTitleAction,
+  AddSubtask,
+  DeleteSubtask,
+  UpdateSubtask,
+  ClearDraftstate,
 } from './a.types';
 import type { Task, Id, Column } from './state';
 
@@ -73,10 +77,41 @@ export const updateColumn = (
   payload: { column },
 });
 
-export const updateColumnTitle = (
+// export const updateColumnTitle = (
+//   title: string,
+//   columnId: Id,
+// ): UpdateColumnTitleAction => ({
+//   type: 'UPDATE_COLUMN_TITLE',
+//   payload: { title, columnId },
+// });
+
+export const addSubtask = (
   title: string,
-  columnId: Id,
-): UpdateColumnTitleAction => ({
-  type: 'UPDATE_COLUMN_TITLE',
-  payload: { title, columnId },
+  isDone: boolean,
+  taskId?: Id,
+): AddSubtask => ({
+  type: 'ADD_SUBTASK',
+  payload: {
+    title,
+    taskId,
+    isDone,
+  },
+});
+
+export const deleteSubtask = (id: Id): DeleteSubtask => ({
+  type: 'DELETE_SUBTASK',
+  payload: { id },
+});
+
+export const updateSubtask = (
+  id: Id,
+  title: string,
+  isDone: boolean,
+): UpdateSubtask => ({
+  type: 'UPDATE_SUBTASK',
+  payload: { id, title, isDone },
+});
+
+export const clearDraftstate = (): ClearDraftstate => ({
+  type: 'CLEAR_DRAFTSTATE',
 });

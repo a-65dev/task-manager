@@ -1,5 +1,5 @@
 import type { Tag } from '../ui/Tag';
-import type { BgAccentColors } from './types';
+import type { BgAccentColors } from './colors';
 
 export type Id = string;
 
@@ -7,6 +7,7 @@ export type Column = {
   id: Id;
   title: string;
   tasks: Id[];
+  color: BgAccentColors;
 };
 
 export type Subtask = {
@@ -15,6 +16,9 @@ export type Subtask = {
   title: string;
   isDone: boolean;
 };
+
+export type DraftSubtask = Partial<Pick<Subtask, 'taskId'>> &
+  Omit<Subtask, 'taskId'>;
 
 export type Tag = {
   id: Id;
@@ -27,8 +31,8 @@ export type Task = {
   columnId: Id;
   title: string;
   description?: string;
-  subTasks?: Id[];
-  tags?: Id[];
+  subtasks: Id[];
+  tags: Id[];
   deadline?: Date;
 };
 
@@ -57,6 +61,12 @@ export type TaskManagerState = {
   };
   tags: {
     [id: Id]: Tag;
+  };
+  draftState: {
+    draftSubtasks: {
+      [id: Id]: DraftSubtask;
+    };
+    draftTags: { [id: Id]: Tag };
   };
 
   columnOrder: Id[];

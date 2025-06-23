@@ -8,14 +8,14 @@ import cn from 'classnames';
 export const AddButton = memo(function AddButton({
   text,
   className,
-  appearence = 'small',
+  appearance = 'small',
   ...props
 }: AddButtonProps) {
   return (
     <Button
       className={cn(styles.addButton, className, {
-        [styles.big]: appearence === 'big',
-        [styles.small]: appearence === 'small',
+        [styles.big]: appearance === 'big',
+        [styles.small]: appearance === 'small',
       })}
       {...props}
     >

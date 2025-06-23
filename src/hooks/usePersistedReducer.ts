@@ -4,6 +4,11 @@ import localStorageService from '../services/localStorageService';
 import type { PersistentState, TaskManagerState } from '../types/state';
 import { fromPersistentState, toPersistentState } from '../state-serialization';
 
+export const INITIAL_DRAFTSTATE = {
+  draftSubtasks: {},
+  draftTags: {},
+};
+
 export const INITIAL_STATE: TaskManagerState = {
   tasks: {},
   backlogTasks: {},
@@ -11,6 +16,7 @@ export const INITIAL_STATE: TaskManagerState = {
   subtasks: {},
   tags: {},
   columnOrder: [],
+  draftState: INITIAL_DRAFTSTATE,
 };
 
 const STORAGE_KEY = 'taskManager';

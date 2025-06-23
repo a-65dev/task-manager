@@ -2,6 +2,6 @@ import type { ButtonHTMLAttributes } from 'react';
 
 export interface AddButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement> {
-  appearence: 'big' | 'small';
+  appearance: 'big' | 'small';
   text?: string;
 }

@@ -41,32 +41,18 @@
 }
 
 .columnTitle {
+  max-width: 75%;
   cursor: pointer;
-  align-self: stretch;
   display: flex;
-  justify-content: center;
   align-items: center;
+  gap: 8px;
 }
 
-.columnTitleInput {
-  background-color: var(--bg-secondary-color);
-  font-size: 16px;
-  min-height: 30px;
-  padding: 0px 10px;
-  margin-left: 2px;
-  font-weight: normal;
-  border-radius: 5px;
-  color: var(--text-color);
-}
-
-.deleteBtn {
-  background: none;
-  border: none;
-  &:hover img {
-    transition: filter 0.1s ease;
-    filter: invert(99%) sepia(37%) saturate(3%) hue-rotate(164deg)
-      brightness(103%) contrast(100%);
-  }
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  align-items: center;
 }
 
 .taskList {

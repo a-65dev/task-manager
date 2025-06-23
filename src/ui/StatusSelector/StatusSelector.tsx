@@ -7,7 +7,11 @@ export const StatusSelector: FC<StatusSelectorProps> = props => {
   return (
     <select className={styles.selector} {...props}>
       {options.map(item => (
-        <option key={item.id} value={item.id} className={styles.selectOption}>
+        <option
+          key={item.id}
+          value={item.title}
+          className={styles.selectOption}
+        >
           {item.title}
         </option>
       ))}

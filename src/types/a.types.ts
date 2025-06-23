@@ -67,12 +67,36 @@ export type UpdateTaskAction = {
   };
 };
 
-export type UpdateColumnTitleAction = {
-  type: 'UPDATE_COLUMN_TITLE';
-  payload: {
-    title: string;
-    columnId: Id;
-  };
+// export type UpdateColumnTitleAction = {
+//   type: 'UPDATE_COLUMN_TITLE';
+//   payload: {
+//     title: string;
+//     columnId: Id;
+//   };
+// };
+
+export type AddSubtask = {
+  type: 'ADD_SUBTASK';
+  payload: { title: string; taskId?: Id; isDone: boolean };
+};
+
+export type DeleteSubtask = {
+  type: 'DELETE_SUBTASK';
+  payload: { id: Id };
+};
+
+export type UpdateSubtask =
+  | {
+      type: 'UPDATE_SUBTASK';
+      payload: { id: Id; title?: string; isDone: boolean };
+    }
+  | {
+      type: 'UPDATE_SUBTASK';
+      payload: { id: Id; title: string; isDone?: boolean };
+    };
+
+export type ClearDraftstate = {
+  type: 'CLEAR_DRAFTSTATE';
 };
 
 export type TaskManagerActions =
@@ -85,4 +109,8 @@ export type TaskManagerActions =
   | SwitchColumnsAction
   | UpdateTaskAction
   | UpdateColumnAction
-  | UpdateColumnTitleAction;
+  // | UpdateColumnTitleAction
+  | AddSubtask
+  | UpdateSubtask
+  | ClearDraftstate
+  | DeleteSubtask;
