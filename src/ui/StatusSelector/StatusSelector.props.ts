@@ -1,5 +1,5 @@
 import type { DetailedHTMLProps, SelectHTMLAttributes } from 'react';
-import type { Column } from '../../types/state';
+import type { Column, Id } from '../../types/state';
 
 export interface StatusSelectorProps
   extends DetailedHTMLProps<
@@ -7,4 +7,5 @@ export interface StatusSelectorProps
     HTMLSelectElement
   > {
   options: Column[];
+  initialColumnId: Id;
 }
