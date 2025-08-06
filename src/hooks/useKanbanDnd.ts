@@ -16,12 +16,15 @@ import {
 } from '../types/actions';
 import type { Id, Task } from '../types/state';
 import { useColumnScrollManagement } from './useColumnScrollManagement';
-import { useTaskManagerDispatch } from '../context/TaskManagerContext';
+import { useTaskManagerDispatch } from '../context/taskManagerContext';
+import { customCollisionDetection } from '../helpers/customCollisionDetection';
+// import { useScrollToActiveTask } from './useScrollToActiveTask';
 
 export function useKanbanDnd() {
   const dispatch = useTaskManagerDispatch();
   const [activeColumn, setAciveColumn] = useState<Id | null>(null);
   const [activeTask, setActiveTask] = useState<Task | null>(null);
+  // const { taskRefs } = useScrollToActiveTask(activeTask);
   const {
     temporarilyDisableColumnScroll,
     scrollDisabledComlumnIds,
@@ -79,6 +82,10 @@ export function useKanbanDnd() {
           const overColumnId = overElem?.task?.columnId ?? over.id;
           const activeTaskColumnId = activeElem?.task.columnId as Id;
 
+          const overTop = over.rect.top;
+          const overHeight = over.rect.height;
+          const activeTop = active.rect.current.translated?.top;
+
           if (activeTaskColumnId !== overColumnId) {
             if (
               !isElemHasScroll(
@@ -87,26 +94,51 @@ export function useKanbanDnd() {
             ) {
               temporarilyDisableColumnScroll(activeTaskColumnId);
             }
+
             if (overElem?.type === 'Column') {
               dispatch(changeTaskColumn(activeElem.task.id, overColumnId));
             }
-          }
 
-          if (overElem?.type === 'Task') {
+            if (overElem?.type === 'Task') {
+              let insertPosition: 'before' | 'after' | null = null;
+
+              if (activeTop && activeTop > overTop + (overHeight / 5) * 2) {
+                insertPosition = 'after';
+              } else {
+                insertPosition = 'before';
+              }
+              dispatch(
+                changeTaskColumn(activeElem.task.id, overColumnId, {
+                  overId: over.id as Id,
+                  insertPosition,
+                }),
+              );
+            }
+          } else if (overElem?.type === 'Task') {
             dispatch(
               switchTasksInColumns(activeElem.task.id, overElem.task.id),
             );
           }
         }
-      }, 40),
+      }, 60),
     [],
   );
 
+  const collisionDetection = customCollisionDetection;
+
   return {
-    DndContextProps: { sensors, onDragEnd, onDragStart, onDragOver },
+    DndContextProps: {
+      sensors,
+      onDragEnd,
+      onDragStart,
+      onDragOver,
+      collisionDetection,
+      // autoScroll,
+    },
     activeColumn,
     activeTask,
     scrollDisabledComlumnIds,
     scrollableContainerRefs,
+    // taskRefs,
   };
 }
