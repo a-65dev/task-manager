@@ -1,7 +1,11 @@
-import { useEffect, useState, type FC } from 'react';
+import { useEffect, useRef, useState, type FC } from 'react';
 import type { KanbanColumnProps } from '.';
 import styles from './KanbanColumn.module.scss';
-import { SortableContext, useSortable } from '@dnd-kit/sortable';
+import {
+  SortableContext,
+  useSortable,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import cn from 'classnames';
 import { AddButton } from '../../ui/Buttons/AddButton';
@@ -16,7 +20,7 @@ export const KanbanColumn: FC<KanbanColumnProps> = ({
   deleteColumn,
   updateColumn,
   addTask,
-  tasks,
+  renderTasks,
   isOverlay,
   taskListRef,
   isDisabledScroll,
@@ -98,13 +102,19 @@ export const KanbanColumn: FC<KanbanColumnProps> = ({
           })}
           ref={taskListRef}
         >
-          <SortableContext items={column.tasks}>{tasks}</SortableContext>
+          <SortableContext
+            strategy={verticalListSortingStrategy}
+            items={column.tasks}
+          >
+            {renderTasks(editMode)}
+          </SortableContext>
         </div>
 
         <AddButton
-          onClick={() => addTask({ title: 'New Task' })}
+          onClick={addTask}
           text="Add task"
           appearance="small"
+          disabled={editMode}
         />
       </div>
     </div>

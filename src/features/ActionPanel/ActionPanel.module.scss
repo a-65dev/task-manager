@@ -1,0 +1,22 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  background-color: var(--bg-secondary-color);
+  border: none;
+  border-radius: 8px;
+  min-height: 40px;
+  margin: 8px 0;
+  color: var(--text-color);
+  padding: 4px 10px;
+}
+
+.actions {
+  display: flex;
+  gap: 25px;
+}
+.actionItem {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

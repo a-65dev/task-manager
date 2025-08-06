@@ -1,22 +1,26 @@
-import { useState, type FC } from 'react';
+import { type FC } from 'react';
 import { type TaskCardProps } from '.';
 import styles from './TaskCard.module.scss';
-import { DeleteButton } from '../../ui/Buttons';
+import { DeleteButton, EditButton } from '../../ui/Buttons';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import cn from 'classnames';
-// import { HorizontalGroup } from '../../ui/HorizontalGroup';
 import { Label } from '../../ui/Label';
-// import { Tag } from '../../ui/Tag';
 import { TaskHeader } from '../../ui/TaskHeader';
 import { TaskDescription } from '../../ui/TaskDescription';
-// import { SubtaskList } from '../../ui/SubtaskList';
-import type { BgAccentColors } from '../../types/types';
+import type { BgAccentColors } from '../../types/colors';
+import { useShowOnHover } from '../../hooks/useShowOnHover';
+import { HorizontalGroupWithVisibility } from '../../ui/HorizontalGroup';
 
 export const TaskCard: FC<TaskCardProps> = ({
   task,
+  subtasks = [],
+  tags = [],
   deleteTask,
   isOverlay,
+  onEdit,
+  taskRefs,
+  isDragDisabled = false,
 }) => {
   const {
     setNodeRef,
@@ -31,8 +35,9 @@ export const TaskCard: FC<TaskCardProps> = ({
       type: 'Task',
       task,
     },
+    disabled: isDragDisabled,
   });
-  const [isHeaderHovered, setIsHeaderHovered] = useState(false);
+  const { hoverEventHandlers, isHovered: isHeaderHovered } = useShowOnHover();
 
   const getColorByDate = (deadline: Date): BgAccentColors => {
     const now = new Date();
@@ -48,46 +53,62 @@ export const TaskCard: FC<TaskCardProps> = ({
     return 'green';
   };
 
+  // const customTransition = transition
+  //   ? transition.replace(/[\d.]+ms/, '600ms') // заменить длительность на 600ms
+  //   : undefined;
+
   const style = { transition, transform: CSS.Translate.toString(transform) };
 
   return (
     <div
       className={cn(styles.wrapper, { [styles.dragged]: isDragging })}
-      ref={setNodeRef}
+      ref={el => {
+        if (el) {
+          setNodeRef(el);
+          if (typeof taskRefs === 'function') {
+            taskRefs(el);
+          }
+        }
+      }}
       style={style}
     >
       <div
         className={cn(styles.taskHeader, { [styles.overlay]: isOverlay })}
         {...attributes}
         {...listeners}
-        onMouseEnter={() => setIsHeaderHovered(true)}
-        onMouseLeave={() => setIsHeaderHovered(false)}
+        {...hoverEventHandlers}
       >
         <TaskHeader text={task.title} />
         <div className={styles.headerBtns}>
-          <DeleteButton
-            onClick={() => deleteTask(task.id)}
+          <HorizontalGroupWithVisibility
+            itemList={[
+              <EditButton
+                onClick={e => {
+                  e.stopPropagation();
+                  onEdit();
+                }}
+                key={'editBtn'}
+              />,
+              <DeleteButton
+                onClick={() => deleteTask(task.id)}
+                key={'deleteBtn'}
+              />,
+            ]}
             isVisible={isHeaderHovered}
           />
         </div>
       </div>
 
       {task.description && <TaskDescription text={task.description} />}
-      {/* {task.subTasks && <SubtaskList subTasks={task.subTasks} />} */}
+      {subtasks}
       {task.deadline && (
         <Label
-          appearence={getColorByDate(task.deadline)}
+          appearance={getColorByDate(task.deadline)}
           text={`Due ${Intl.DateTimeFormat().format(task.deadline)}`}
           style={{ alignSelf: 'start' }}
         />
       )}
-      {/* {task.tags && (
-        <HorizontalGroup
-          itemList={task.tags.map(tag => (
-            <Tag text={tag.title} appearence={tag.color} key={tag.id} />
-          ))}
-        />
-      )} */}
+      {tags}
     </div>
   );
 };
