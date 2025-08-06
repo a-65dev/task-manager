@@ -3,6 +3,7 @@ import type { BgAccentColors } from '../../types/colors';
 
 export type EditableLabelProps<T extends object> = {
   initialValue: string;
+  initialEditMode?: boolean;
   onSave: (value: string) => void;
   renderView: (
     props: {
@@ -23,4 +24,5 @@ export type EditableLabelProps<T extends object> = {
     changeEditMode: (val: boolean) => void;
   };
   disableBlurComplete?: boolean;
+  placeholder?: string;
 };

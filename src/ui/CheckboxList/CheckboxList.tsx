@@ -22,13 +22,15 @@ export const CheckboxList: FC<CheckboxListProps> = props => {
             <div className={styles.editableItem}>
               <EditableLabel
                 initialValue={item.title}
+                initialEditMode={item.isEditing}
                 renderView={props => <span {...props}>{item.title}</span>}
                 onSave={value => item.onEdit?.(value)}
                 viewProps={{
                   className: cn(styles.item, { [styles.checked]: item.isDone }),
-                  tabindex: 0,
+                  tabIndex: 0,
                 }}
                 appearance={{ height: 'small', isOutline: true }}
+                placeholder="New subtask"
               />
               <div className={styles.itemActions}>
                 <DeleteButton onClick={item.onDelete} />

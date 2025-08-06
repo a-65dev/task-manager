@@ -14,6 +14,8 @@ export const EditableLabel = <T extends object>(
     renderView,
     viewProps = {} as T,
     initialValue,
+    initialEditMode = false,
+    placeholder = '',
     onSave,
     className,
     externalEditMode,
@@ -21,11 +23,15 @@ export const EditableLabel = <T extends object>(
     disableBlurComplete = false,
   } = props;
   const [value, setValue] = useState(initialValue ?? '');
-  const [innerEditMode, setInnerEditMode] = useState(false);
+  const [innerEditMode, setInnerEditMode] = useState(initialEditMode);
   const viewRef = useRef<HTMLElement>(null);
 
   const editMode = externalEditMode?.isEditModeOn ?? innerEditMode;
   const setEditMode = externalEditMode?.changeEditMode ?? setInnerEditMode;
+
+  useEffect(() => {
+    if (initialEditMode) setInnerEditMode(initialEditMode);
+  }, [initialEditMode]);
 
   const appearance = { ...defaultAppearance, ...rawAppearance };
   const bgColor = appearance.color
@@ -80,6 +86,7 @@ export const EditableLabel = <T extends object>(
             [styles.withoutOutline]: !appearance.isOutline,
           })}
           style={{ backgroundColor: bgColor }}
+          placeholder={placeholder}
           autoFocus
           value={value}
           onBlur={!disableBlurComplete ? onEditComplete : undefined}

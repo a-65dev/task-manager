@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FC } from 'react';
+import { useEffect, useState, type FC } from 'react';
 import type { KanbanColumnProps } from '.';
 import styles from './KanbanColumn.module.scss';
 import {

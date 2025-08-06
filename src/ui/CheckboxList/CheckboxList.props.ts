@@ -9,6 +9,7 @@ interface CheckboxListItem {
   onEdit?: (title: string) => void;
   onDelete?: () => void;
   onAdd?: (newItem: Pick<CheckboxListItem, 'title' | 'isDone'>) => void;
+  isEditing: boolean;
 }
 
 export interface CheckboxListProps
