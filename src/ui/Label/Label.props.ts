@@ -5,4 +5,5 @@ export interface LabelProps
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   text: string;
   appearance: BgAccentColors;
+  isTag?: boolean;
 }

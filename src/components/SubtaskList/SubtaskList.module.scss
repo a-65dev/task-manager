@@ -1,2 +1,6 @@
 .wrapper {
+  max-height: 150px;
+  overflow: hidden;
+  overflow-y: scroll;
+  padding-right: 5px;
 }

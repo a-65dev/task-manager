@@ -4,37 +4,36 @@ import styles from './CheckboxList.module.scss';
 import cn from 'classnames';
 import { EditableLabel } from '../../components/EditableLabel';
 import { DeleteButton } from '../Buttons';
+import { Checkbox } from '../Checkbox/Checkbox';
 
 export const CheckboxList: FC<CheckboxListProps> = props => {
-  const { items } = props;
+  const { items, editMode = false } = props;
   return (
     <ul className={styles.list}>
       {items.map(item => (
         <li key={item.id} className={styles.itemWrapper}>
-          <label className={cn(styles.item, { [styles.checked]: item.isDone })}>
-            <input
-              type="checkbox"
-              checked={item.isDone}
-              onChange={e => item?.onToggle?.(e.target.checked)}
-            />
-            <span className={styles.checkmark} />
-            {!item.onEdit && <span>{item.title}</span>}
-          </label>
-          {item.onEdit && (
-            <>
+          <Checkbox
+            onToggle={item?.onToggle}
+            isChecked={item.isDone}
+            text={!editMode ? item.title : undefined}
+            textAppearance="strikeOnCheck"
+          />
+          {editMode && (
+            <div className={styles.editableItem}>
               <EditableLabel
                 initialValue={item.title}
                 renderView={props => <span {...props}>{item.title}</span>}
-                onChange={value => item.onEdit?.(value)}
+                onSave={value => item.onEdit?.(value)}
                 viewProps={{
                   className: cn(styles.item, { [styles.checked]: item.isDone }),
+                  tabindex: 0,
                 }}
-                appearance={{ height: 'small', isOutline: false }}
+                appearance={{ height: 'small', isOutline: true }}
               />
               <div className={styles.itemActions}>
                 <DeleteButton onClick={item.onDelete} />
               </div>
-            </>
+            </div>
           )}
         </li>
       ))}

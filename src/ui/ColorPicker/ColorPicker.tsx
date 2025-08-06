@@ -3,11 +3,13 @@ import type { ColorPickerProps } from '.';
 import styles from './ColorPicker.module.scss';
 import { COLOR_PALETTE } from '../../consts/colorPalette';
 import type { BgAccentColors, BgAccentColorValues } from '../../types/colors';
+import cn from 'classnames';
 
 export const ColorPicker: React.FC<ColorPickerProps> = ({
   initialColor = 'lightGray',
   availableColors = COLOR_PALETTE,
   onColorChange,
+  position = 'right',
 }) => {
   const [selectedColor, setSelectedColor] = useState(
     availableColors[initialColor],
@@ -34,7 +36,13 @@ export const ColorPicker: React.FC<ColorPickerProps> = ({
       />
 
       {isOpen && (
-        <div className={styles.colorPalette}>
+        <div
+          className={cn(styles.colorPalette, {
+            [styles.left]: position === 'left',
+            [styles.right]: position === 'right',
+            [styles.center]: position === 'center',
+          })}
+        >
           {Object.entries(availableColors).map(([colorName, color]) => (
             <div
               key={color}

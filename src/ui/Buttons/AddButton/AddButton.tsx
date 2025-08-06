@@ -16,6 +16,7 @@ export const AddButton = memo(function AddButton({
       className={cn(styles.addButton, className, {
         [styles.big]: appearance === 'big',
         [styles.small]: appearance === 'small',
+        [styles.xs]: appearance === 'xs',
       })}
       {...props}
     >

@@ -36,6 +36,13 @@ export type Task = {
   deadline?: Date;
 };
 
+export type SortOptions =
+  | 'unsorted'
+  | 'title-asc'
+  | 'title-desc'
+  | 'deadline-asc'
+  | 'deadline-desc';
+
 export interface PersistentTask extends Omit<Task, 'deadline'> {
   deadline?: string;
 }
@@ -66,7 +73,7 @@ export type TaskManagerState = {
     draftSubtasks: {
       [id: Id]: DraftSubtask;
     };
-    draftTags: { [id: Id]: Tag };
+    draftTags: Id[];
   };
 
   columnOrder: Id[];

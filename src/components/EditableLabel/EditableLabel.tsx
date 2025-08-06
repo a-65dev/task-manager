@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import type { EditableLabelProps } from '.';
 import styles from './EditableLabel.module.scss';
 import cn from 'classnames';
@@ -14,7 +14,7 @@ export const EditableLabel = <T extends object>(
     renderView,
     viewProps = {} as T,
     initialValue,
-    onChange,
+    onSave,
     className,
     externalEditMode,
     appearance: rawAppearance,
@@ -22,6 +22,7 @@ export const EditableLabel = <T extends object>(
   } = props;
   const [value, setValue] = useState(initialValue ?? '');
   const [innerEditMode, setInnerEditMode] = useState(false);
+  const viewRef = useRef<HTMLElement>(null);
 
   const editMode = externalEditMode?.isEditModeOn ?? innerEditMode;
   const setEditMode = externalEditMode?.changeEditMode ?? setInnerEditMode;
@@ -29,20 +30,35 @@ export const EditableLabel = <T extends object>(
   const appearance = { ...defaultAppearance, ...rawAppearance };
   const bgColor = appearance.color
     ? COLOR_PALETTE[appearance.color]
-    : 'var(--bg-color)';
+    : 'var(--bg-secondary-color)';
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value);
-    onChange(value);
   };
+
+  useEffect(() => {
+    if (!editMode && viewRef.current) {
+      viewRef.current.focus();
+    }
+  }, [editMode]);
 
   const onEditComplete = () => {
     setEditMode(false);
-    onChange(value);
+    if (initialValue !== value) {
+      onSave(value);
+    }
   };
 
   const onClick = () => {
     setEditMode(true);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      e.stopPropagation();
+      setEditMode(true);
+    }
   };
 
   return (
@@ -50,7 +66,9 @@ export const EditableLabel = <T extends object>(
       {!editMode &&
         renderView({
           ...viewProps,
+          ref: viewRef as RefObject<HTMLElement>,
           onClick,
+          onKeyDown,
         })}
 
       {editMode && (
@@ -67,6 +85,8 @@ export const EditableLabel = <T extends object>(
           onBlur={!disableBlurComplete ? onEditComplete : undefined}
           onKeyDown={e => {
             if (e.key === 'Enter') {
+              e.preventDefault();
+              e.stopPropagation();
               onEditComplete();
             }
             if (e.key === 'Escape') {

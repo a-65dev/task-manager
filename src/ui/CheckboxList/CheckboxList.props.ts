@@ -14,4 +14,5 @@ interface CheckboxListItem {
 export interface CheckboxListProps
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   items: CheckboxListItem[];
+  editMode?: boolean;
 }

@@ -1,11 +1,14 @@
 import { Outlet } from 'react-router-dom';
 import AppHeader from './components/AppHeader/AppHeader';
+import { TaskManagerProvider } from './context/TaskManagerProvider';
 
 function App() {
   return (
     <>
       <AppHeader />
-      <Outlet />
+      <TaskManagerProvider>
+        <Outlet />
+      </TaskManagerProvider>
     </>
   );
 }

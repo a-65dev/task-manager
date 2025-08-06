@@ -9,17 +9,20 @@ import type {
   SwitchColumnsAction,
   UpdateColumnAction,
   // UpdateColumnTitleAction,
-  AddSubtask,
-  DeleteSubtask,
-  UpdateSubtask,
-  ClearDraftstate,
+  AddSubtaskAction,
+  DeleteSubtaskAction,
+  UpdateSubtaskAction,
+  ClearDraftstateAction,
+  AddTagAction,
+  DeleteTagAction,
+  UpdateTagAction,
+  AddTagToDraftAction,
+  DeletTagFromDraftAction,
 } from './a.types';
+import type { BgAccentColors } from './colors';
 import type { Task, Id, Column } from './state';
 
-export const addTask = (
-  columnId: Id,
-  task: Partial<Omit<Task, 'id'>>,
-): AddTaskAction => ({
+export const addTask = (columnId: Id, task: Partial<Task>): AddTaskAction => ({
   type: 'ADD_TASK',
   payload: { columnId, task },
 });
@@ -32,9 +35,10 @@ export const deleteTask = (taskId: Id): DeleteTaskAction => ({
 export const changeTaskColumn = (
   taskId: Id,
   columnId: Id,
+  position?: { overId: Id; insertPosition: 'after' | 'before' },
 ): ChangeTasksColumnAction => ({
   type: 'CHANGE_TASK_COLUMN',
-  payload: { taskId, columnId },
+  payload: { taskId, columnId, position },
 });
 
 export const switchTasksInColumns = (
@@ -52,9 +56,13 @@ export const updateTask = (
   payload: { task },
 });
 
-export const addColumn = (title: Column['title']): AddColumnAction => ({
+export const addColumn = (
+  title?: string,
+  color?: BgAccentColors,
+  id?: Id,
+): AddColumnAction => ({
   type: 'ADD_COLUMN',
-  payload: { title },
+  payload: { title, color, id },
 });
 
 export const deleteColumn = (columnId: Id): DeleteColumnAction => ({
@@ -89,16 +97,18 @@ export const addSubtask = (
   title: string,
   isDone: boolean,
   taskId?: Id,
-): AddSubtask => ({
+  id?: Id,
+): AddSubtaskAction => ({
   type: 'ADD_SUBTASK',
   payload: {
     title,
     taskId,
     isDone,
+    id,
   },
 });
 
-export const deleteSubtask = (id: Id): DeleteSubtask => ({
+export const deleteSubtask = (id: Id): DeleteSubtaskAction => ({
   type: 'DELETE_SUBTASK',
   payload: { id },
 });
@@ -107,11 +117,48 @@ export const updateSubtask = (
   id: Id,
   title: string,
   isDone: boolean,
-): UpdateSubtask => ({
+): UpdateSubtaskAction => ({
   type: 'UPDATE_SUBTASK',
   payload: { id, title, isDone },
 });
 
-export const clearDraftstate = (): ClearDraftstate => ({
+export const addTag = (
+  title: string,
+  color: BgAccentColors,
+  id?: Id,
+): AddTagAction => ({
+  type: 'ADD_TAG',
+  payload: {
+    title,
+    color,
+    id,
+  },
+});
+
+export const deleteTag = (id: Id): DeleteTagAction => ({
+  type: 'DELETE_TAG',
+  payload: { id },
+});
+
+export const addTagToDraft = (id: Id): AddTagToDraftAction => ({
+  type: 'ADD_TAG_TO_DRAFT',
+  payload: { id },
+});
+
+export const DeleteTagFromDraft = (id: Id): DeletTagFromDraftAction => ({
+  type: 'DELETE_TAG_FROM_DRAFT',
+  payload: { id },
+});
+
+export const updateTag = (
+  id: Id,
+  title?: string,
+  color?: BgAccentColors,
+): UpdateTagAction => ({
+  type: 'UPDATE_TAG',
+  payload: { id, title, color },
+});
+
+export const clearDraftstate = (): ClearDraftstateAction => ({
   type: 'CLEAR_DRAFTSTATE',
 });

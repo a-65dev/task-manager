@@ -14,6 +14,7 @@ export const LabelWithColorpicker: FC<LabelWithColorpickerProps> = props => {
     labelTitle,
     initialColor,
     updateColor,
+    ...rest
   } = props;
   const [innerEditMode, setInnerEditMode] = useState(false);
 
@@ -29,10 +30,10 @@ export const LabelWithColorpicker: FC<LabelWithColorpickerProps> = props => {
       className={cn(styles.wrapper, {
         [styles.defaultCursor]: editMode,
       })}
-      {...props}
+      {...rest}
     >
       <EditableLabel
-        onChange={updateLabelTitle}
+        onSave={updateLabelTitle}
         initialValue={labelTitle}
         appearance={{ color: initialColor, isOutline: false }}
         renderView={props => <Label {...props}></Label>}

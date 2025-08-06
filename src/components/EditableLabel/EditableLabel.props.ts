@@ -1,10 +1,15 @@
+import type { RefObject } from 'react';
 import type { BgAccentColors } from '../../types/colors';
 
 export type EditableLabelProps<T extends object> = {
   initialValue: string;
-  onChange: (value: string) => void;
+  onSave: (value: string) => void;
   renderView: (
-    props: { onClick: (e: React.MouseEvent) => void } & T,
+    props: {
+      onClick: (e: React.MouseEvent) => void;
+      onKeyDown: (e: React.KeyboardEvent) => void;
+      ref: RefObject<HTMLElement>;
+    } & T,
   ) => React.ReactNode;
   viewProps?: T;
   className?: string;

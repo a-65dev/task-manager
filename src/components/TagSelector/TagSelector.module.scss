@@ -1,0 +1,32 @@
+.wrapper {
+  top: 0;
+  left: 0;
+  width: 300px;
+}
+
+.left {
+  transform: translateX(-100%);
+}
+
+.tagWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 5px;
+}
+
+.tag {
+  cursor: pointer;
+}
+
+.tagsContainer {
+  padding-right: 5px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 5px;
+}

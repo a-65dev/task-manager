@@ -6,4 +6,5 @@ export interface ColorPickerProps
   initialColor?: BgAccentColors;
   availableColors?: Record<BgAccentColors, BgAccentColorValues>;
   onColorChange: (color: BgAccentColors) => void;
+  position?: 'center' | 'right' | 'left';
 }

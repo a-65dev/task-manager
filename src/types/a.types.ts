@@ -1,9 +1,11 @@
+import type { BgAccentColors } from './colors';
 import type { Task, Id, Column } from './state';
 
 export type AddTaskAction = {
   type: 'ADD_TASK';
   payload: {
-    task: Partial<Omit<Task, 'id'>>;
+    // task: Partial<Omit<Task, 'id'>>;
+    task: Partial<Task>;
     columnId: Id;
   };
 };
@@ -18,7 +20,9 @@ export type DeleteTaskAction = {
 export type AddColumnAction = {
   type: 'ADD_COLUMN';
   payload: {
-    title: Column['title'];
+    title?: string;
+    id?: Id;
+    color?: BgAccentColors;
   };
 };
 
@@ -34,6 +38,7 @@ export type ChangeTasksColumnAction = {
   payload: {
     taskId: Id;
     columnId: Id;
+    position?: { overId: Id; insertPosition: 'after' | 'before' };
   };
 };
 
@@ -75,27 +80,47 @@ export type UpdateTaskAction = {
 //   };
 // };
 
-export type AddSubtask = {
-  type: 'ADD_SUBTASK';
-  payload: { title: string; taskId?: Id; isDone: boolean };
+export type AddTagAction = {
+  type: 'ADD_TAG';
+  payload: { title: string; color: BgAccentColors; id?: Id };
 };
 
-export type DeleteSubtask = {
+export type DeleteTagAction = {
+  type: 'DELETE_TAG';
+  payload: { id: Id };
+};
+
+export type UpdateTagAction = {
+  type: 'UPDATE_TAG';
+  payload: { id: Id; title?: string; color?: BgAccentColors };
+};
+
+export type AddTagToDraftAction = {
+  type: 'ADD_TAG_TO_DRAFT';
+  payload: { id: Id };
+};
+
+export type DeletTagFromDraftAction = {
+  type: 'DELETE_TAG_FROM_DRAFT';
+  payload: { id: Id };
+};
+
+export type AddSubtaskAction = {
+  type: 'ADD_SUBTASK';
+  payload: { title: string; taskId?: Id; isDone: boolean; id?: Id };
+};
+
+export type DeleteSubtaskAction = {
   type: 'DELETE_SUBTASK';
   payload: { id: Id };
 };
 
-export type UpdateSubtask =
-  | {
-      type: 'UPDATE_SUBTASK';
-      payload: { id: Id; title?: string; isDone: boolean };
-    }
-  | {
-      type: 'UPDATE_SUBTASK';
-      payload: { id: Id; title: string; isDone?: boolean };
-    };
+export type UpdateSubtaskAction = {
+  type: 'UPDATE_SUBTASK';
+  payload: { id: Id; title?: string; isDone?: boolean };
+};
 
-export type ClearDraftstate = {
+export type ClearDraftstateAction = {
   type: 'CLEAR_DRAFTSTATE';
 };
 
@@ -109,8 +134,12 @@ export type TaskManagerActions =
   | SwitchColumnsAction
   | UpdateTaskAction
   | UpdateColumnAction
-  // | UpdateColumnTitleAction
-  | AddSubtask
-  | UpdateSubtask
-  | ClearDraftstate
-  | DeleteSubtask;
+  | AddSubtaskAction
+  | UpdateSubtaskAction
+  | DeleteSubtaskAction
+  | AddTagAction
+  | AddTagToDraftAction
+  | DeletTagFromDraftAction
+  | UpdateTagAction
+  | DeleteTagAction
+  | ClearDraftstateAction;

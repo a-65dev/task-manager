@@ -1,12 +1,17 @@
 import { Outlet } from 'react-router-dom';
-
-import { TaskManagerProvider } from './context/TaskManagerProvider';
+import { TaskModalProvider } from './context/TaskModalProvider';
+import TaskModal from './features/TaskModal/TaskModal';
+import { ActionPanel } from './features/ActionPanel';
+import { FiltersProvider } from './context/FiltersProvider';
 
 export const TaskManager = () => {
   return (
-    <TaskManagerProvider>
-      {/* <ActionPanel /> */}
-      <Outlet />
-    </TaskManagerProvider>
+    <FiltersProvider>
+      <TaskModalProvider>
+        <ActionPanel />
+        <Outlet />
+        <TaskModal />
+      </TaskModalProvider>
+    </FiltersProvider>
   );
 };

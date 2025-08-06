@@ -1,9 +1,6 @@
-import type { DetailedHTMLProps, HTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes } from 'react';
 
 export interface ConfirmButtonProps
-  extends DetailedHTMLProps<
-    HTMLAttributes<HTMLButtonElement>,
-    HTMLButtonElement
-  > {
+  extends ButtonHTMLAttributes<HTMLButtonElement> {
   text?: string;
 }

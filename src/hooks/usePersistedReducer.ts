@@ -6,7 +6,7 @@ import { fromPersistentState, toPersistentState } from '../state-serialization';
 
 export const INITIAL_DRAFTSTATE = {
   draftSubtasks: {},
-  draftTags: {},
+  draftTags: [],
 };
 
 export const INITIAL_STATE: TaskManagerState = {

@@ -1,0 +1,13 @@
+.Btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--border-color);
+  flex-shrink: 0;
+  border-radius: 4px;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.2);
+  }
+}

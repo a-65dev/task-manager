@@ -7,6 +7,7 @@ import type {
   Task,
   TaskManagerState,
 } from './types/state';
+import { arrayMove } from '@dnd-kit/sortable';
 
 export function taskManagerReducer(
   state: TaskManagerState,
@@ -16,15 +17,12 @@ export function taskManagerReducer(
     case 'ADD_TASK': {
       const { columnId, task } = action.payload;
       const newTask: Task = {
-        id: crypto.randomUUID(),
+        id: task?.id ?? crypto.randomUUID(),
         columnId,
         title: task.title ?? `Task ${Object.keys(state.tasks).length + 1}`,
         deadline: task.deadline,
         description: task.description,
-        tags: [
-          ...(task.tags ?? []),
-          ...Object.keys(state.draftState.draftTags),
-        ],
+        tags: [...(task.tags ?? []), ...state.draftState.draftTags],
         subtasks: [
           ...(task.subtasks ?? []),
           ...Object.keys(state.draftState.draftSubtasks),
@@ -48,17 +46,25 @@ export function taskManagerReducer(
             tasks: [...state.columns[columnId].tasks, newTask.id],
           },
         },
-        tags: { ...state.tags, ...state.draftState.draftTags },
         subtasks: { ...state.subtasks, ...draftSubtasksWithTaskId },
         draftState: INITIAL_DRAFTSTATE,
       };
     }
+    case 'UPDATE_TASK': {
+      const { task } = action.payload;
+      const prevTask = state.tasks[task.id];
+      return {
+        ...state,
+        tasks: { ...state.tasks, [task.id]: { ...prevTask, ...task } },
+      };
+    }
     case 'ADD_COLUMN': {
+      const { id, color, title } = action.payload;
       const newColumn: Column = {
-        id: crypto.randomUUID(),
-        title: `Column ${Object.keys(state.columns).length + 1}`,
+        id: id ?? crypto.randomUUID(),
+        title: title ?? `Column ${Object.keys(state.columns).length + 1}`,
         tasks: [],
-        color: 'lightGray',
+        color: color ?? 'lightGray',
       };
       return {
         ...state,
@@ -124,8 +130,25 @@ export function taskManagerReducer(
       };
     }
     case 'CHANGE_TASK_COLUMN': {
-      const { taskId, columnId } = action.payload;
+      const { taskId, columnId, position } = action.payload;
+
       const prevColumnId = state.tasks[taskId].columnId;
+      const overTasks = state.columns[columnId].tasks;
+
+      let newOverTasks = [...overTasks, taskId];
+
+      if (position) {
+        const { overId, insertPosition } = position;
+        const overIdx = overTasks.indexOf(overId);
+        if (overIdx >= 0) {
+          const insertIdx = insertPosition === 'after' ? overIdx + 1 : overIdx;
+          newOverTasks = [
+            ...overTasks.slice(0, insertIdx),
+            taskId,
+            ...overTasks.slice(insertIdx),
+          ];
+        }
+      }
 
       return {
         ...state,
@@ -143,7 +166,7 @@ export function taskManagerReducer(
           },
           [columnId]: {
             ...state.columns[columnId],
-            tasks: [...state.columns[columnId].tasks, taskId],
+            tasks: newOverTasks,
           },
         },
       };
@@ -158,12 +181,14 @@ export function taskManagerReducer(
         const activeTaskIdx = columnTasks.indexOf(activeTaskId);
         const overTaskIdx = columnTasks.indexOf(overTaskId);
 
-        [columnTasks[activeTaskIdx], columnTasks[overTaskIdx]] = [
-          columnTasks[overTaskIdx],
-          columnTasks[activeTaskIdx],
-        ];
+        console.log(activeTaskIdx, overTaskIdx);
 
-        const tasksWithChangedOrder = columnTasks;
+        const tasksWithChangedOrder = arrayMove(
+          columnTasks,
+          activeTaskIdx,
+          overTaskIdx,
+        );
+
         return {
           ...state,
           columns: {
@@ -208,34 +233,21 @@ export function taskManagerReducer(
     }
     case 'SWITCH_COLUMNS': {
       const { firstColumnId, secondColumnId } = action.payload;
-      const newColumnOrder = [...state.columnOrder];
-      const firstColumnIdx = newColumnOrder.indexOf(firstColumnId);
-      const secondColumnIdx = newColumnOrder.indexOf(secondColumnId);
+      const firstColumnIdx = state.columnOrder.indexOf(firstColumnId);
+      const secondColumnIdx = state.columnOrder.indexOf(secondColumnId);
 
-      [newColumnOrder[firstColumnIdx], newColumnOrder[secondColumnIdx]] = [
-        newColumnOrder[secondColumnIdx],
-        newColumnOrder[firstColumnIdx],
-      ];
+      const newColumnOrder = arrayMove(
+        state.columnOrder,
+        firstColumnIdx,
+        secondColumnIdx,
+      );
 
       return { ...state, columnOrder: newColumnOrder };
     }
-    // case 'UPDATE_COLUMN_TITLE': {
-    //   const { title, columnId } = action.payload;
-    //   return {
-    //     ...state,
-    //     columns: {
-    //       ...state.columns,
-    //       [columnId]: {
-    //         ...state.columns[columnId],
-    //         title,
-    //       },
-    //     },
-    //   };
-    // }
     case 'ADD_SUBTASK': {
-      const { isDone = false, taskId, title } = action.payload;
+      const { isDone = false, taskId, title, id } = action.payload;
       const newDraftSubtask = {
-        id: crypto.randomUUID(),
+        id: id ?? crypto.randomUUID(),
         title,
         isDone,
       };
@@ -345,28 +357,82 @@ export function taskManagerReducer(
         },
       };
     }
+    case 'ADD_TAG': {
+      const { color, title, id } = action.payload;
+      const newTag = {
+        id: id ?? crypto.randomUUID(),
+        color,
+        title,
+      };
+      return {
+        ...state,
+        tags: {
+          ...state.tags,
+          [newTag.id]: newTag,
+        },
+      };
+    }
+    case 'DELETE_TAG': {
+      const { id } = action.payload;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { [id]: _, ...restTags } = state.tags;
+      const tasksWithoutTag = Object.fromEntries(
+        Object.entries(state.tasks).map(([_, task]) => [
+          _,
+          { ...task, tags: task.tags.filter(tagId => tagId !== id) },
+        ]),
+      );
+      return {
+        ...state,
+        tags: restTags,
+        tasks: tasksWithoutTag,
+        draftState: {
+          ...state.draftState,
+          draftTags: state.draftState.draftTags.filter(tagId => tagId !== id),
+        },
+      };
+    }
+    case 'UPDATE_TAG': {
+      const { title, color, id } = action.payload;
+      if (!id) return { ...state };
+      return {
+        ...state,
+        tags: {
+          ...state.tags,
+          [id]: {
+            ...state.tags[id],
+            title: title ?? state.tags[id].title,
+            color: color ?? state.tags[id].color,
+          },
+        },
+      };
+    }
+    case 'ADD_TAG_TO_DRAFT': {
+      const { id } = action.payload;
+      const draftTags = state.draftState.draftTags;
+      if (draftTags.includes(id))
+        return {
+          ...state,
+        };
+      return {
+        ...state,
+        draftState: {
+          ...state.draftState,
+          draftTags: [...state.draftState.draftTags, id],
+        },
+      };
+    }
+    case 'DELETE_TAG_FROM_DRAFT': {
+      const { id } = action.payload;
+      return {
+        ...state,
+        draftState: {
+          ...state.draftState,
+          draftTags: state.draftState.draftTags.filter(tagId => tagId !== id),
+        },
+      };
+    }
     default:
       return state;
   }
 }
-
-// const createTask = (columnId: Id) => {
-//   const newTask: Task = {
-//     id: crypto.randomUUID(),
-//     columnId,
-//     title: `Task ${tasks.length + 1}`,
-//     deadline: new Date(),
-//     description:
-//       'Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorem, autem reprehenderit',
-//     tags: [
-//       { title: 'now', id: crypto.randomUUID(), color: 'green' },
-//       { title: 'do some', id: crypto.randomUUID(), color: 'lavender' },
-//     ],
-//     subTasks: [
-//       { id: crypto.randomUUID(), isDone: true, title: 'Do first' },
-//       { id: crypto.randomUUID(), isDone: false, title: 'Do second' },
-//       { id: crypto.randomUUID(), isDone: false, title: 'Do last' },
-//     ],
-//   };
-//   setTasks([...tasks, newTask]);
-// };

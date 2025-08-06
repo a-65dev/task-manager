@@ -1,0 +1,21 @@
+.editBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  flex-shrink: 0;
+  min-width: 20px;
+  min-height: 20px;
+
+  &:hover {
+    & .icon {
+      opacity: 1;
+    }
+  }
+}
+
+.icon {
+  height: 22px;
+  opacity: 0.65;
+  color: #808080;
+}
