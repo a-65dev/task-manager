@@ -33,6 +33,7 @@ export const LabelWithColorpicker: FC<LabelWithColorpickerProps> = props => {
       {...rest}
     >
       <EditableLabel
+        onChange={updateLabelTitle}
         onSave={updateLabelTitle}
         initialValue={labelTitle}
         appearance={{ color: initialColor, isOutline: false }}

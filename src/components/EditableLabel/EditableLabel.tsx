@@ -3,7 +3,6 @@ import type { EditableLabelProps } from '.';
 import styles from './EditableLabel.module.scss';
 import cn from 'classnames';
 import { COLOR_PALETTE } from '../../consts/colorPalette';
-// import z from 'zod/v4-mini';
 
 const defaultAppearance = { height: 'medium', isOutline: true };
 
@@ -16,6 +15,7 @@ export const EditableLabel = <T extends object>(
     initialValue,
     initialEditMode = false,
     placeholder = '',
+    onChange,
     onSave,
     className,
     externalEditMode,
@@ -24,7 +24,7 @@ export const EditableLabel = <T extends object>(
   } = props;
   const [value, setValue] = useState(initialValue ?? '');
   const [innerEditMode, setInnerEditMode] = useState(initialEditMode);
-  const viewRef = useRef<HTMLElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
 
   const editMode = externalEditMode?.isEditModeOn ?? innerEditMode;
   const setEditMode = externalEditMode?.changeEditMode ?? setInnerEditMode;
@@ -40,6 +40,7 @@ export const EditableLabel = <T extends object>(
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setValue(e.target.value);
+    onChange?.(e.target.value);
   };
 
   useEffect(() => {
@@ -72,7 +73,7 @@ export const EditableLabel = <T extends object>(
       {!editMode &&
         renderView({
           ...viewProps,
-          ref: viewRef as RefObject<HTMLElement>,
+          ref: viewRef as RefObject<HTMLDivElement>,
           onClick,
           onKeyDown,
         })}

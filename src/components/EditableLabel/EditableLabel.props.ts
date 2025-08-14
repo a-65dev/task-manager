@@ -5,11 +5,12 @@ export type EditableLabelProps<T extends object> = {
   initialValue: string;
   initialEditMode?: boolean;
   onSave: (value: string) => void;
+  onChange?: (value: string) => void;
   renderView: (
     props: {
       onClick: (e: React.MouseEvent) => void;
       onKeyDown: (e: React.KeyboardEvent) => void;
-      ref: RefObject<HTMLElement>;
+      ref: RefObject<HTMLDivElement>;
     } & T,
   ) => React.ReactNode;
   viewProps?: T;
