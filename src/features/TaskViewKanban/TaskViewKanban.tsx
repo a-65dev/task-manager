@@ -16,11 +16,10 @@ import {
   useTaskManagerDispatch,
   useTaskManagerState,
 } from '../../context/taskManagerContext';
-import { Tag } from '../../ui/Tag';
-import { HorizontalGroup } from '../../ui/HorizontalGroup';
 import { SubtaskList } from '../../components/SubtaskList';
 import { useTaskModal } from '../../context/taskModalContext';
 import { KanbanAddColumn } from '../../components/KanbanAddColumn';
+import { TagsView } from '../../ui/TagsView';
 
 export default function TaskViewKanban() {
   const { tasks, columns, columnOrder, tags, subtasks } = useTaskManagerState();
@@ -35,20 +34,10 @@ export default function TaskViewKanban() {
     // taskRefs,
   } = useKanbanDnd();
 
+  console.log(tasks);
+
   const renderTags = (taskId: Id) => {
-    return (
-      tasks[taskId].tags.length > 0 && (
-        <HorizontalGroup
-          itemList={tasks[taskId].tags.map(tagId => (
-            <Tag
-              text={tags[tagId].title}
-              appearance={tags[tagId].color}
-              key={tagId}
-            />
-          ))}
-        />
-      )
-    );
+    return <TagsView tags={tasks[taskId].tags.map(id => tags[id])} />;
   };
 
   const renderSubtasks = (taskId: Id) => {

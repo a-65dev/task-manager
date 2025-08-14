@@ -1,0 +1,66 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+}
+
+.taskRow {
+  display: grid;
+  grid-template-columns: 140px 200px 190px 160px 150px 80px;
+  justify-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.rowCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 5px;
+  height: 100%;
+  padding: 0 5px;
+
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.header {
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 400;
+  text-align: center;
+}
+
+@media (max-width: 992px) {
+  .taskRow {
+    grid-template-columns: 140px 200px 160px 150px 80px;
+  }
+  .tags,
+  .deadline {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .taskRow {
+    grid-template-columns: 140px 200px 160px 150px 80px;
+  }
+  .descriprtion {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .taskRow {
+    grid-template-columns: 140px 200px 160px 150px 80px;
+  }
+  .status {
+    display: none;
+  }
+}

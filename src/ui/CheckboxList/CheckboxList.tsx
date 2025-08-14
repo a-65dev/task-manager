@@ -23,7 +23,7 @@ export const CheckboxList: FC<CheckboxListProps> = props => {
               <EditableLabel
                 initialValue={item.title}
                 initialEditMode={item.isEditing}
-                renderView={props => <span {...props}>{item.title}</span>}
+                renderView={props => <div {...props}>{item.title}</div>}
                 onSave={value => item.onEdit?.(value)}
                 viewProps={{
                   className: cn(styles.item, { [styles.checked]: item.isDone }),
