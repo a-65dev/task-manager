@@ -6,10 +6,11 @@ import { ColumnComposer } from '../ColumnComposer/ColumnComposer';
 
 export const ColumnComposerDialog: FC<ColumnComposerDialogProps> = ({
   onClose,
+  onSubmitColumn,
 }) => {
   return (
     <Dialog className={styles.wrapper} onClose={onClose}>
-      <ColumnComposer onClose={onClose} />
+      <ColumnComposer onClose={onClose} onSubmitColumn={onSubmitColumn} />
     </Dialog>
   );
 };

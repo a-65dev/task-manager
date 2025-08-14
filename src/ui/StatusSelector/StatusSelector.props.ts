@@ -9,7 +9,8 @@ export interface StatusSelectorProps {
   options: Column[];
   value: Id;
   onChange: (value: Id) => void;
-  onBlur: () => void;
-  name: string;
-  ref: React.Ref<HTMLSelectElement>;
+  onBlur?: () => void;
+  name?: string;
+  ref?: React.Ref<HTMLSelectElement>;
+  withAddButton?: boolean;
 }

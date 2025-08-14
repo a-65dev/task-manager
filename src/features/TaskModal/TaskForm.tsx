@@ -215,6 +215,7 @@ export const TaskForm = ({ onClose, task: inititalTask }: TaskFormProps) => {
                     onBlur={field.onBlur}
                     name={field.name}
                     ref={field.ref}
+                    withAddButton
                   ></StatusSelector>
                   {errors.status && (
                     <ErrorMessage

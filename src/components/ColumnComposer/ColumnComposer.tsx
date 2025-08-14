@@ -9,11 +9,13 @@ import { CloseButton } from '../../ui/Buttons';
 import cn from 'classnames';
 
 export const ColumnComposer: FC<ColumnComposerProps> = props => {
-  const { onClose, hasCloseButton = false, style, ref } = props;
+  const { onClose, hasCloseButton = false, style, onSubmitColumn, ref } = props;
   const dispatch = useTaskManagerDispatch();
 
   const createColumn = (data: { text: string; color: BgAccentColors }) => {
-    dispatch(addColumn(data.text, data.color));
+    const id = crypto.randomUUID();
+    dispatch(addColumn(data.text, data.color, id));
+    onSubmitColumn?.(id);
     onClose();
   };
   return (

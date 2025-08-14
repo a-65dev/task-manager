@@ -1,8 +1,7 @@
-import { useEffect, useState, type FC } from 'react';
+import { useEffect, useRef, useState, type FC } from 'react';
 import type { StatusSelectorProps } from '.';
 import styles from './StatusSelector.module.scss';
 import { COLOR_PALETTE } from '../../consts/colorPalette';
-import type { BgAccentColors } from '../../types/colors';
 import { AddButton } from '../Buttons';
 import { Selector } from '../Selector';
 import type { Id } from '../../types/state';
@@ -11,14 +10,18 @@ import { ColumnComposerDialog } from '../../components/ColumnComposerDialog';
 const DEFAULT_COLOR = 'var(--bg-secondary-color)';
 
 export const StatusSelector: FC<StatusSelectorProps> = props => {
-  const { options, value = options[0]?.id, onChange, ...rest } = props;
+  const {
+    options,
+    value = options[0]?.id,
+    onChange,
+    withAddButton = false,
+    ...rest
+  } = props;
   const [currentValue, setCurrentValue] = useState<Id | undefined>(value);
   const [backgroundColor, setBackgroundColor] = useState<string>(
     getBgColor(value),
   );
   const [isEditorOpen, setIsEditorOpen] = useState(false);
-
-  // console.log('status', options, value, currentValue, backgroundColor);
 
   function getBgColor(id: Id | undefined) {
     if (!id) return DEFAULT_COLOR;
@@ -26,35 +29,27 @@ export const StatusSelector: FC<StatusSelectorProps> = props => {
     const colorName = options[columnIndex].color;
     return colorName ? COLOR_PALETTE[colorName] : DEFAULT_COLOR;
   }
-  useEffect(() => {
-    if (!currentValue) {
-      setCurrentValue(options[0]?.id);
-    }
-  }, [options]);
 
-  useEffect(() => {
-    setBackgroundColor(getBgColor(currentValue));
-    if (currentValue) {
+  const prevValue = useRef<string | undefined>(value);
+  const updateStatus = () => {
+    if (currentValue && prevValue.current !== currentValue) {
+      prevValue.current = currentValue;
+      setBackgroundColor(getBgColor(currentValue));
       onChange(currentValue);
     }
-  }, [currentValue]);
+  };
 
-  const handelChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const selectedOption = e.target.options[e.target.selectedIndex];
-    const colorName = selectedOption.getAttribute('data-color');
-    const color = colorName
-      ? COLOR_PALETTE[colorName as BgAccentColors]
-      : DEFAULT_COLOR;
-    setBackgroundColor(color);
+  useEffect(() => updateStatus(), [currentValue]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setCurrentValue(e.target.value);
-    onChange(e.target.value);
   };
 
   return (
     <div className={styles.wrapper}>
       {options.length > 0 ? (
         <Selector
-          onChange={handelChange}
+          onChange={handleChange}
           options={options}
           value={currentValue ?? options[0].id}
           style={{ backgroundColor }}
@@ -64,14 +59,21 @@ export const StatusSelector: FC<StatusSelectorProps> = props => {
         'Add new column'
       )}
 
-      <AddButton
-        appearance="xs"
-        type="button"
-        onClick={() => setIsEditorOpen(true)}
-        disabled={isEditorOpen}
-      ></AddButton>
-      {isEditorOpen && (
-        <ColumnComposerDialog onClose={() => setIsEditorOpen(false)} />
+      {withAddButton && (
+        <>
+          <AddButton
+            appearance="xs"
+            type="button"
+            onClick={() => setIsEditorOpen(true)}
+            disabled={isEditorOpen}
+          ></AddButton>
+          {isEditorOpen && (
+            <ColumnComposerDialog
+              onClose={() => setIsEditorOpen(false)}
+              onSubmitColumn={(id: Id) => setCurrentValue(id)}
+            />
+          )}
+        </>
       )}
     </div>
   );
