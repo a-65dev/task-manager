@@ -20,9 +20,10 @@ import { SubtaskList } from '../../components/SubtaskList';
 import { useTaskModal } from '../../context/taskModalContext';
 import { KanbanAddColumn } from '../../components/KanbanAddColumn';
 import { TagsView } from '../../ui/TagsView';
+import { useProcessedTasks } from '../../hooks/useProcessedTasks';
 
 export default function TaskViewKanban() {
-  const { tasks, columns, columnOrder, tags, subtasks } = useTaskManagerState();
+  const { tags, subtasks } = useTaskManagerState();
   const dispatch = useTaskManagerDispatch();
   const { openModal } = useTaskModal();
   const {
@@ -33,8 +34,14 @@ export default function TaskViewKanban() {
     scrollableContainerRefs,
     // taskRefs,
   } = useKanbanDnd();
-
-  console.log(tasks);
+  const {
+    processedTasks: tasks,
+    processedColumns: columns,
+    processedColumnOrder: columnOrder,
+  } = useProcessedTasks({
+    enableFilter: true,
+    includeArchive: true,
+  });
 
   const renderTags = (taskId: Id) => {
     return <TagsView tags={tasks[taskId].tags.map(id => tags[id])} />;
@@ -75,22 +82,25 @@ export default function TaskViewKanban() {
     <div className={styles.boardWrapper}>
       <DndContext {...DndContextProps}>
         <SortableContext items={columnOrder}>
-          {columnOrder.map(colId => (
-            <KanbanColumn
-              addTask={() => openModal({ task: { columnId: colId } })}
-              key={colId}
-              column={columns[colId]}
-              deleteColumn={() => dispatch(deleteColumn(colId))}
-              updateColumn={({ title, color }) =>
-                dispatch(updateColumn({ id: colId, title, color }))
-              }
-              taskListRef={(el: HTMLDivElement) => {
-                scrollableContainerRefs.current[colId] = el;
-              }}
-              isDisabledScroll={scrollDisabledComlumnIds.includes(colId)}
-              renderTasks={renderTasks(colId)}
-            ></KanbanColumn>
-          ))}
+          {columnOrder.map(colId => {
+            if (columns[colId])
+              return (
+                <KanbanColumn
+                  addTask={() => openModal({ task: { columnId: colId } })}
+                  key={colId}
+                  column={columns[colId]}
+                  deleteColumn={() => dispatch(deleteColumn(colId))}
+                  updateColumn={({ title, color }) =>
+                    dispatch(updateColumn({ id: colId, title, color }))
+                  }
+                  taskListRef={(el: HTMLDivElement) => {
+                    scrollableContainerRefs.current[colId] = el;
+                  }}
+                  isDisabledScroll={scrollDisabledComlumnIds.includes(colId)}
+                  renderTasks={renderTasks(colId)}
+                ></KanbanColumn>
+              );
+          })}
         </SortableContext>
 
         <KanbanAddColumn />

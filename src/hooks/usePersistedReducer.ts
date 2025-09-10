@@ -1,21 +1,33 @@
 import { useEffect, useReducer } from 'react';
-import { taskManagerReducer } from '../TaskManager.state';
 import localStorageService from '../services/localStorageService';
-import type { PersistentState, TaskManagerState } from '../types/state';
+import type { Column, PersistentState, TaskManagerState } from '../types/state';
 import { fromPersistentState, toPersistentState } from '../state-serialization';
+import { taskManagerReducer } from '../TaskManager.state';
+import {
+  ARCHIVE_COLUMN_COLOR,
+  ARCHIVE_COLUMN_ID,
+  ARCHIVE_COLUMN_TITLE,
+} from '../consts/archive';
 
 export const INITIAL_DRAFTSTATE = {
   draftSubtasks: {},
   draftTags: [],
 };
 
+const archiveColumn: Column = {
+  id: ARCHIVE_COLUMN_ID,
+  title: ARCHIVE_COLUMN_TITLE,
+  color: ARCHIVE_COLUMN_COLOR,
+  tasks: [],
+};
+
 export const INITIAL_STATE: TaskManagerState = {
   tasks: {},
-  backlogTasks: {},
-  columns: {},
+  // backlogTasks: {},
+  columns: { [archiveColumn.id]: archiveColumn },
   subtasks: {},
   tags: {},
-  columnOrder: [],
+  columnOrder: [archiveColumn.id],
   draftState: INITIAL_DRAFTSTATE,
 };
 

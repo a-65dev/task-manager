@@ -1,5 +1,5 @@
 import styles from './TaskForm.module.scss';
-import type { Id, Task } from '../../types/state';
+import type { Column, Id, Task } from '../../types/state';
 import { DateInput } from '../../ui/DateInput';
 import { StatusSelector } from '../../ui/StatusSelector';
 import {
@@ -28,16 +28,35 @@ import { ErrorMessage } from '../../ui/ErrorMessage';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useRef } from 'react';
 import { formSchema, type TaskSchema } from './validation';
+import { ARCHIVE_COLUMN_ID } from '../../consts/archive';
 
 export interface TaskFormProps {
   onClose: () => void;
   task?: Partial<Task>;
 }
 
+const getColumnsWithoutArchive = (
+  columns: { [id: string]: Column },
+  archiveId: Id,
+) => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { [archiveId]: _, ...rest } = columns;
+  return rest;
+};
+
 export const TaskForm = ({ onClose, task: inititalTask }: TaskFormProps) => {
-  const { columns, subtasks, draftState, tags, tasks } = useTaskManagerState();
+  const {
+    columns: columnsWithArchive,
+    subtasks,
+    draftState,
+    tags,
+    tasks,
+  } = useTaskManagerState();
   const dispatch = useTaskManagerDispatch();
   const task = inititalTask?.id ? tasks[inititalTask.id] : inititalTask;
+  const columns = task?.id
+    ? columnsWithArchive
+    : getColumnsWithoutArchive(columnsWithArchive, ARCHIVE_COLUMN_ID);
   const {
     register,
     watch,

@@ -14,6 +14,8 @@ import type { BgAccentColors } from '../../types/colors';
 import { useShowOnHover } from '../../hooks/useShowOnHover';
 import { HorizontalGroupWithVisibility } from '../../ui/HorizontalGroup';
 import { LabelWithColorpicker } from '../LabelWithColorpicker';
+import { ARCHIVE_COLUMN_ID } from '../../consts/archive';
+import { Label } from '../../ui/Label';
 
 export const KanbanColumn: FC<KanbanColumnProps> = ({
   column,
@@ -67,7 +69,13 @@ export const KanbanColumn: FC<KanbanColumnProps> = ({
   const hoverEventHandlers = editMode ? null : hoverHandlers;
 
   return (
-    <div className={styles.columnWrapper} ref={setNodeRef} style={style}>
+    <div
+      className={cn(styles.columnWrapper, {
+        [styles.archive]: column.id === ARCHIVE_COLUMN_ID,
+      })}
+      ref={setNodeRef}
+      style={style}
+    >
       <div className={styles.column}>
         <div
           className={cn(styles.columnHeader, {
@@ -78,22 +86,28 @@ export const KanbanColumn: FC<KanbanColumnProps> = ({
           {...listeners}
           {...hoverEventHandlers}
         >
-          <LabelWithColorpicker
-            labelTitle={column.title}
-            updateLabelTitle={(title: string) => updateColumn({ title })}
-            externalEditMode={{
-              isEditModeOn: editMode,
-              changeEditMode: (val: boolean) => setEditMode(val),
-            }}
-            initialColor={column.color}
-            updateColor={(color: BgAccentColors) => updateColumn({ color })}
-          />
+          {column.id === ARCHIVE_COLUMN_ID ? (
+            <Label appearance={column.color} text={column.title} />
+          ) : (
+            <>
+              <LabelWithColorpicker
+                labelTitle={column.title}
+                updateLabelTitle={(title: string) => updateColumn({ title })}
+                externalEditMode={{
+                  isEditModeOn: editMode,
+                  changeEditMode: (val: boolean) => setEditMode(val),
+                }}
+                initialColor={column.color}
+                updateColor={(color: BgAccentColors) => updateColumn({ color })}
+              />
 
-          <HorizontalGroupWithVisibility
-            className={styles.actions}
-            itemList={[<DeleteButton onClick={deleteColumn}></DeleteButton>]}
-            isVisible={editMode || isHovered}
-          ></HorizontalGroupWithVisibility>
+              <HorizontalGroupWithVisibility
+                className={styles.actions}
+                itemList={<DeleteButton onClick={deleteColumn}></DeleteButton>}
+                isVisible={editMode || isHovered}
+              ></HorizontalGroupWithVisibility>
+            </>
+          )}
         </div>
 
         <div
@@ -110,12 +124,14 @@ export const KanbanColumn: FC<KanbanColumnProps> = ({
           </SortableContext>
         </div>
 
-        <AddButton
-          onClick={addTask}
-          text="Add task"
-          appearance="small"
-          disabled={editMode}
-        />
+        {column.id !== ARCHIVE_COLUMN_ID && (
+          <AddButton
+            onClick={addTask}
+            text="Add task"
+            appearance="small"
+            disabled={editMode}
+          />
+        )}
       </div>
     </div>
   );

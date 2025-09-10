@@ -1,3 +1,4 @@
+import { ARCHIVE_COLUMN_ID } from './consts/archive';
 import { INITIAL_DRAFTSTATE } from './hooks/usePersistedReducer';
 import type { TaskManagerActions } from './types/a.types';
 import type {
@@ -74,28 +75,30 @@ export function taskManagerReducer(
     }
     case 'DELETE_COLUMN': {
       const { columnId } = action.payload;
-      const { [columnId]: deletingColumn, ...remainingColumns } = state.columns;
-      const backlogTaskIds = deletingColumn.tasks;
-      let newBacklogTasks: { [id: Id]: Task } = {};
-      let remainingTasks: { [id: Id]: Task } | undefined;
 
-      if (backlogTaskIds && backlogTaskIds?.length > 0) {
-        remainingTasks = Object.fromEntries(
-          Object.entries(state.tasks).filter(
-            ([key]) => !backlogTaskIds.includes(key),
-          ),
-        );
-        newBacklogTasks = Object.fromEntries(
-          Object.entries(state.tasks).filter(([key]) =>
-            backlogTaskIds.includes(key),
-          ),
-        );
-      }
+      if (columnId === ARCHIVE_COLUMN_ID) return state;
+
+      const { [columnId]: deletingColumn, ...remainingColumns } = state.columns;
+
+      const archiveTasks = deletingColumn.tasks.reduce((acc, id) => {
+        acc[id] = {
+          ...state.tasks[id],
+          columnId: ARCHIVE_COLUMN_ID,
+        };
+        return acc;
+      }, {} as Record<Id, Task>);
+      const archiveColumn = state.columns[ARCHIVE_COLUMN_ID];
+
       return {
         ...state,
-        tasks: remainingTasks ?? state.tasks,
-        backlogTasks: { ...state.backlogTasks, ...newBacklogTasks },
-        columns: remainingColumns,
+        tasks: { ...state.tasks, ...archiveTasks },
+        columns: {
+          ...remainingColumns,
+          [ARCHIVE_COLUMN_ID]: {
+            ...archiveColumn,
+            tasks: [...archiveColumn.tasks, ...deletingColumn.tasks],
+          },
+        },
         columnOrder: state.columnOrder.filter(id => id !== columnId),
       };
     }
@@ -125,7 +128,7 @@ export function taskManagerReducer(
       return {
         ...state,
         tasks: remainingTasks,
-        subTasks: remainingSubtasks ?? { ...state.subtasks },
+        subtasks: remainingSubtasks ?? { ...state.subtasks },
         columns: columnsWithoutTask,
       };
     }
@@ -134,6 +137,8 @@ export function taskManagerReducer(
 
       const prevColumnId = state.tasks[taskId].columnId;
       const overTasks = state.columns[columnId].tasks;
+
+      if (prevColumnId === columnId) return state;
 
       let newOverTasks = [...overTasks, taskId];
 

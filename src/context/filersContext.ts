@@ -4,8 +4,8 @@ import type { SortOptions } from '../types/state';
 export interface FiltersState {
   filter: string;
   sortBy: SortOptions;
-  isBacklogVisible: boolean;
-  setIsBacklogVisible: (value: boolean) => void;
+  isArchiveVisible: boolean;
+  setIsArchiveVisible: (value: boolean) => void;
   setFilter: (value: string) => void;
   setSortBy: (value: SortOptions) => void;
   resetFilters: () => void;

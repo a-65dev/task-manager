@@ -8,7 +8,7 @@ export const FiltersProvider = ({
   children: React.ReactNode;
 }) => {
   const [filter, setFilter] = useState('');
-  const [isBacklogVisible, setIsBacklogVisible] = useState(false);
+  const [isArchiveVisible, setIsArchiveVisible] = useState(false);
   const [sortBy, setSortBy] = useState<SortOptions>('unsorted');
 
   const resetFilters = () => {
@@ -21,8 +21,8 @@ export const FiltersProvider = ({
       value={{
         filter,
         sortBy,
-        isBacklogVisible,
-        setIsBacklogVisible,
+        isArchiveVisible,
+        setIsArchiveVisible,
         setFilter,
         setSortBy,
         resetFilters,

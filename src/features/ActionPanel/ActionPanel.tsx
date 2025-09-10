@@ -10,6 +10,8 @@ import { useLocation } from 'react-router-dom';
 import { ROUTES } from '../../router';
 import { Selector } from '../../ui/Selector';
 import { Checkbox } from '../../ui/Checkbox';
+import cn from 'classnames';
+import { useIsSmallScreen } from '../../hooks/useIsSmallScreen';
 
 const options: SortOptions[] = [
   'unsorted',
@@ -25,29 +27,29 @@ export const ActionPanel: FC<ActionPanelProps> = props => {
     setFilter,
     sortBy,
     setSortBy,
-    isBacklogVisible,
-    setIsBacklogVisible,
-    resetFilters,
+    isArchiveVisible,
+    setIsArchiveVisible,
   } = useFiltersContext();
   const { openModal } = useTaskModal();
   const location = useLocation();
   const isSortDisabled = location.pathname === ROUTES.BOARD;
+  const { isSmallScreen } = useIsSmallScreen();
 
   return (
     <div className={styles.wrapper} {...props}>
       <div className={styles.actions}>
         <div className={styles.actionItem}>
           <Checkbox
-            onToggle={setIsBacklogVisible}
-            isChecked={isBacklogVisible}
-            text="Show backlog"
+            onToggle={setIsArchiveVisible}
+            isChecked={isArchiveVisible}
+            text={isSmallScreen ? 'Archive' : 'Show archive'}
             textAppearance="dimOnUncheck"
             textPosition="left"
           />
         </div>
         {!isSortDisabled && (
           <div className={styles.actionItem}>
-            Sort by
+            <span className={styles.labelText}>Sort by:</span>
             <Selector
               value={sortBy}
               onChange={e => {
@@ -57,13 +59,18 @@ export const ActionPanel: FC<ActionPanelProps> = props => {
             />
           </div>
         )}
-        <label className={styles.actionItem}>
-          Filter
-          <TextInput value={filter} onChange={e => setFilter(e.target.value)} />
+        <label className={cn(styles.actionItem, styles.searchInput)}>
+          <span className={styles.labelText}>Filter:</span>
+
+          <TextInput
+            value={filter}
+            onChange={e => setFilter(e.target.value)}
+            placeholder={'Search...'}
+          />
         </label>
         <AddButton
-          appearance="small"
-          text="Add task"
+          appearance={isSmallScreen ? 'xs' : 'small'}
+          text={isSmallScreen ? undefined : 'Add task'}
           onClick={() => {
             openModal({});
           }}

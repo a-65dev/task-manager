@@ -11,12 +11,19 @@ import { StatusSelector } from '../../ui/StatusSelector';
 import { TagsView } from '../../ui/TagsView';
 import styles from './TaskViewList.module.scss';
 import cn from 'classnames';
+import { useProcessedTasks } from '../../hooks/useProcessedTasks';
 
 export default function TaskViewList() {
-  const { tasks: tasksById, tags, columns } = useTaskManagerState();
+  const { tags } = useTaskManagerState();
   const dispatch = useTaskManagerDispatch();
+
   const { openModal } = useTaskModal();
-  const taskList = Object.values(tasksById);
+  const { processedTasks, processedColumns: columns } = useProcessedTasks({
+    enableFilter: true,
+    enableSort: true,
+    includeArchive: true,
+  });
+  const taskList = Object.values(processedTasks);
 
   return (
     <div className={styles.wrapper}>
