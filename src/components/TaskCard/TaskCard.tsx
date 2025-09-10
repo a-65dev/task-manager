@@ -42,7 +42,7 @@ export const TaskCard: FC<TaskCardProps> = ({
   const getColorByDate = (deadline: Date): BgAccentColors => {
     const now = new Date();
     const hoursDiff = Math.round(
-      (now.getTime() - deadline.getTime()) / 3600000,
+      (deadline.getTime() - now.getTime()) / 3600000,
     );
     if (hoursDiff < 0) {
       return 'rose';
@@ -52,10 +52,6 @@ export const TaskCard: FC<TaskCardProps> = ({
     }
     return 'green';
   };
-
-  // const customTransition = transition
-  //   ? transition.replace(/[\d.]+ms/, '600ms') // заменить длительность на 600ms
-  //   : undefined;
 
   const style = { transition, transform: CSS.Translate.toString(transform) };
 
