@@ -1,0 +1,22 @@
+<svg width="24.000000" height="24.000000" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>
+			Created with Pixso.
+	</desc>
+	<defs>
+		<clipPath id="clip47_1093">
+			<rect id="Edit" width="24.000000" height="24.000000" fill="white" fill-opacity="0"/>
+		</clipPath>
+	</defs>
+	<g clip-path="url(#clip47_1093)">
+		<path id="path" d="M19.27 16.52L19.25 16.5C19.25 16.08 19.58 15.75 20 15.75C20.42 15.75 20.75 16.08 20.75 16.5L20.73 16.52L19.27 16.52ZM15.77 22.73L15.75 22.75C15.33 22.75 15 22.41 15 22C15 21.58 15.33 21.25 15.75 21.25L15.77 21.27L15.77 22.73Z" fill="#000000" fill-opacity="0" fill-rule="nonzero"/>
+		<path id="path" d="M20 16.5L20 21C20 21.55 19.55 22 19 22L15.75 22" stroke="#808080" stroke-opacity="1.000000" stroke-width="1.500000" stroke-linejoin="round" stroke-linecap="round"/>
+		<path id="path" d="M20.73 7.97L20.75 8C20.75 8.41 20.42 8.75 20 8.75C19.58 8.75 19.25 8.41 19.25 8L19.27 7.97L20.73 7.97ZM7.97 21.27L8 21.25C8.42 21.25 8.75 21.58 8.75 22C8.75 22.41 8.42 22.75 8 22.75L7.97 22.73L7.97 21.27Z" fill="#000000" fill-opacity="0" fill-rule="nonzero"/>
+		<path id="path" d="M20 8L20 3C20 2.44 19.55 2 19 2L5 2C4.44 2 4 2.44 4 3L4 21C4 21.55 4.44 22 5 22L8 22" stroke="#808080" stroke-opacity="1.000000" stroke-width="1.500000" stroke-linejoin="round" stroke-linecap="round"/>
+		<path id="path" d="M8.02 8.72L8 8.75C7.57 8.75 7.25 8.41 7.25 8C7.25 7.58 7.57 7.25 8 7.25L8.02 7.27L8.02 8.72ZM14.98 7.27L15 7.25C15.42 7.25 15.75 7.58 15.75 8C15.75 8.41 15.42 8.75 15 8.75L14.98 8.72L14.98 7.27Z" fill="#000000" fill-opacity="0" fill-rule="nonzero"/>
+		<path id="path" d="M8 8L15 8" stroke="#808080" stroke-opacity="1.000000" stroke-width="1.500000" stroke-linecap="round"/>
+		<path id="path" d="M12.08 22.44L12.08 22.47C11.81 22.79 11.35 22.84 11.02 22.58C10.7 22.31 10.65 21.85 10.91 21.52L10.94 21.52L12.08 22.44ZM19.42 11.05L19.41 11.02C19.68 10.7 20.14 10.65 20.47 10.91C20.79 11.18 20.84 11.64 20.58 11.97L20.55 11.97L19.42 11.05Z" fill="#000000" fill-opacity="0" fill-rule="nonzero"/>
+		<path id="path" d="M11.5 22L20 11.5" stroke="#808080" stroke-opacity="1.000000" stroke-width="1.500000" stroke-linecap="round"/>
+		<path id="path" d="M8.02 12.73L8 12.75C7.57 12.75 7.25 12.41 7.25 12C7.25 11.58 7.57 11.25 8 11.25L8.02 11.27L8.02 12.73ZM11.98 11.27L12 11.25C12.42 11.25 12.75 11.58 12.75 12C12.75 12.41 12.42 12.75 12 12.75L11.98 12.73L11.98 11.27Z" fill="#000000" fill-opacity="0" fill-rule="nonzero"/>
+		<path id="path" d="M8 12L12 12" stroke="#808080" stroke-opacity="1.000000" stroke-width="1.500000" stroke-linecap="round"/>
+	</g>
+</svg>
