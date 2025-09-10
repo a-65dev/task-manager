@@ -49,7 +49,7 @@ export default function TaskViewKanban() {
 
   const renderSubtasks = (taskId: Id) => {
     return (
-      tasks[taskId].subtasks.length > 0 && (
+      tasks[taskId]?.subtasks?.length > 0 && (
         <SubtaskList
           subtasks={tasks[taskId].subtasks.map(itemId => subtasks[itemId])}
           onUpdate={(id: Id, title: string, isDone: boolean) =>

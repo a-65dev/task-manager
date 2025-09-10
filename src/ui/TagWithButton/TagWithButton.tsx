@@ -1,7 +1,7 @@
 import type { TagWithButtonProps } from '.';
 import styles from './TagWithButton.module.scss';
 import { Tag } from '../Tag';
-import cn from 'classnames';
+// import cn from 'classnames';
 import { COLOR_PALETTE } from '../../consts/colorPalette';
 
 export const TagWithButton = (props: TagWithButtonProps) => {
