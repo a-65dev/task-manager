@@ -36,6 +36,7 @@ export const TagsList: FC<TagsListProps> = props => {
           appearance={tag.color}
           onDelete={() => removeTagFromTask(tag.id)}
           text={tag.title}
+          key={tag.id}
         />
       );
     } else {
