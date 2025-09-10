@@ -1,11 +1,11 @@
 .appHeader {
   height: var(--header-height);
-  padding: 8px;
+  min-height: var(--header-height);
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   row-gap: 10px;
-  padding: 0 30px;
+  padding: 8px 30px;
   background-color: var(--bg-color);
 }
 
@@ -79,5 +79,29 @@
   &.active {
     border: 2px solid var(--border-secondary-color);
     background-color: var(--bg-secondary-color);
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 16px;
+  }
+  .logo {
+    height: 46px;
+  }
+  .navList {
+    gap: 10px;
+  }
+  .appHeader {
+    padding: 8px;
+    --header-height: 62px;
+  }
+}
+
+@media (max-width: 576px) {
+  .title {
+    h1 {
+      display: none;
+    }
   }
 }
