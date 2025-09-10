@@ -23,21 +23,15 @@ function convertTaskFromPersistentTask(task: PersistentTask): Task {
 }
 
 export const toPersistentState = (state: TaskManagerState): PersistentState => {
-  const { tasks, backlogTasks, ...rest } = state;
+  const { tasks, ...rest } = state;
 
   const persistentTasks: { [id: Id]: PersistentTask } = {};
   for (const id in tasks) {
     persistentTasks[id] = convertTaskToPersistentTask(tasks[id]);
   }
 
-  const persistentBacklogTasks: { [id: Id]: PersistentTask } = {};
-  for (const id in backlogTasks) {
-    persistentBacklogTasks[id] = convertTaskToPersistentTask(backlogTasks[id]);
-  }
-
   const persistentState: PersistentState = {
     tasks: persistentTasks,
-    backlogTasks: persistentBacklogTasks,
     ...rest,
   };
 
@@ -47,21 +41,15 @@ export const toPersistentState = (state: TaskManagerState): PersistentState => {
 export const fromPersistentState = (
   persistentState: PersistentState,
 ): TaskManagerState => {
-  const { tasks, backlogTasks, ...rest } = persistentState;
+  const { tasks, ...rest } = persistentState;
 
   const originalTasks: { [id: Id]: Task } = {};
   for (const id in tasks) {
     originalTasks[id] = convertTaskFromPersistentTask(tasks[id]);
   }
 
-  const originalBacklogTasks: { [id: Id]: Task } = {};
-  for (const id in backlogTasks) {
-    originalBacklogTasks[id] = convertTaskFromPersistentTask(backlogTasks[id]);
-  }
-
   const state: TaskManagerState = {
     tasks: originalTasks,
-    backlogTasks: originalBacklogTasks,
     ...rest,
   };
 

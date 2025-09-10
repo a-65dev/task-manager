@@ -50,7 +50,6 @@ export interface PersistentTask extends Omit<Task, 'deadline'> {
 export interface PersistentState
   extends Omit<TaskManagerState, 'tasks' | 'backlogTasks'> {
   tasks: { [id: Id]: PersistentTask };
-  backlogTasks: { [id: Id]: PersistentTask };
 }
 
 export type TaskManagerState = {
@@ -58,9 +57,6 @@ export type TaskManagerState = {
     [id: Id]: Column;
   };
   tasks: {
-    [id: Id]: Task;
-  };
-  backlogTasks: {
     [id: Id]: Task;
   };
   subtasks: {
