@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState, type FC } from 'react';
 import type { KanbanAddColumnProps } from '.';
-import styles from './KanbanAddColumn.module.scss';
 import { ColumnComposer } from '../ColumnComposer';
 import { AddButton } from '../../ui/Buttons';
 
-export const KanbanAddColumn: FC<KanbanAddColumnProps> = props => {
+export const KanbanAddColumn: FC<KanbanAddColumnProps> = () => {
   const [isAddingColumn, setIsAddingColumn] = useState(false);
   const columnComposerRef = useRef<HTMLDivElement>(null);
 
