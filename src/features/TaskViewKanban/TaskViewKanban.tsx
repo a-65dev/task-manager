@@ -44,7 +44,7 @@ export default function TaskViewKanban() {
   });
 
   const renderTags = (taskId: Id) => {
-    return <TagsView tags={tasks[taskId].tags.map(id => tags[id])} />;
+    return <TagsView tags={tasks[taskId]?.tags?.map(id => tags[id])} />;
   };
 
   const renderSubtasks = (taskId: Id) => {

@@ -30,14 +30,17 @@ export const TaskCard: FC<TaskCardProps> = ({
     transition,
     isDragging,
   } = useSortable({
-    id: task.id,
+    id: task?.id,
     data: {
       type: 'Task',
       task,
     },
     disabled: isDragDisabled,
   });
+
   const { hoverEventHandlers, isHovered: isHeaderHovered } = useShowOnHover();
+
+  if (!task) return null;
 
   const getColorByDate = (deadline: Date): BgAccentColors => {
     const now = new Date();
