@@ -1,5 +1,7 @@
 .wrapper {
+  min-height: 36px;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: end;
   background-color: var(--bg-secondary-color);
@@ -48,9 +50,11 @@
 }
 
 @media (max-width: 568px) {
+  .wrapper {
+    justify-content: center;
+  }
   .actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    flex-wrap: wrap;
   }
 }
