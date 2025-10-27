@@ -31,7 +31,7 @@ export const TagSelector: FC<TagSelectorProps> = props => {
       />
       <div className={styles.tagsContainer}>
         {filteredTags.map(tag => (
-          <div className={styles.tagWrapper}>
+          <div className={styles.tagWrapper} key={tag.id}>
             <Tag
               onClick={() => onChoose(tag.id)}
               appearance={tag.color}

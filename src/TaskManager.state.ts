@@ -186,8 +186,6 @@ export function taskManagerReducer(
         const activeTaskIdx = columnTasks.indexOf(activeTaskId);
         const overTaskIdx = columnTasks.indexOf(overTaskId);
 
-        console.log(activeTaskIdx, overTaskIdx);
-
         const tasksWithChangedOrder = arrayMove(
           columnTasks,
           activeTaskIdx,
